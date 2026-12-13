@@ -118,8 +118,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script src="pixel.js"></script>
 </head>
-<body>
+<body data-page="home">
 
 <div class="top">
   <nav>
@@ -285,7 +286,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 
 <footer class="band" style="padding-block:28px">
   <div class="wrap">
-    <span>© 2026 Belladit · <a href="https://polar.sh/belladit/portal">Customer portal</a></span>
+    <span>© 2026 Belladit · <a href="https://polar.sh/belladit/portal">Customer portal</a> · <a href="privacy.html">Privacy</a></span>
     <span>Belladit runs on your computer and goes online only to check your license, download its speech model once and find music. It works with Claude but is not made, endorsed or sponsored by Anthropic.</span>
   </div>
 </footer>

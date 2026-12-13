@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thank you · Belladit</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icon96.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(1000px 600px at 85% 0%,#5a3b25 0%,transparent 60%),linear-gradient(160deg,#3b281b,#20150f 60%);color:#f5ead9;font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:40px 18px}
+.box{max-width:640px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font:600 italic 26px "Bodoni Moda",Didot,Georgia,serif;color:#e9c27a;text-decoration:none}
+.logo img{width:38px;height:38px;border-radius:9px}
+h1{font:600 italic clamp(36px,6vw,52px)/1.08 "Bodoni Moda",Didot,Georgia,serif;color:#fff;margin:28px 0 10px}
+p{color:#e2d2bc}
+ol{list-style:none;padding:0;margin:26px 0;display:grid;gap:14px;counter-reset:s}
+li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;background:#ffffff10;border:1px solid #ffffff22;border-radius:14px;padding:16px}
+li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:#d4a24c;color:#20150f;font-weight:700;display:flex;align-items:center;justify-content:center}
+li b{color:#fff}
+a{color:#f0c879}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#d4a24c;color:#20150f;font-weight:700;text-decoration:none;margin:6px 10px 6px 0}
+.btn.ghost{background:transparent;border:1.5px solid #f0c879;color:#f0c879}
+small{color:#bfae98}
+</style>
+<script src="pixel.js"></script>
+</head>
+<body data-page="thanks">
+<div class="box">
+  <a class="logo" href="./"><img src="icon96.png" alt="">Belladit</a>
+  <h1>Thank you. Belladit is yours, for life.</h1>
+  <p>Your payment went through. Here's how to start:</p>
+  <ol>
+    <li><div><b>Get your license key and download.</b> They're on the Polar confirmation page and in the email Polar just sent you. You can always find them again in the customer portal.</div></li>
+    <li><div><b>Install the file for your computer.</b> Mac (Apple Silicon or Intel) or Windows. Double-click it with the Claude desktop app open, then paste your key.</div></li>
+    <li><div><b>Ask for your first Reel.</b> In a new Claude chat: "Make a Reel from my clip, cut the pauses and add a title."</div></li>
+  </ol>
+  <a class="btn" href="https://polar.sh/belladit/portal">Open customer portal</a>
+  <a class="btn ghost" href="./#install">Install guide</a>
+  <p style="margin-top:26px"><small>Need help? Reply to your purchase receipt email. Belladit works with Claude; it is not made or endorsed by Anthropic.</small></p>
+</div>
+</body>
+</html>
