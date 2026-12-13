@@ -1,7 +1,7 @@
 // Meta Pixel for Belladit: measures ad results (page views, checkout starts, purchases).
 // Set PIXEL_ID to the ID from Meta Events Manager; while it is empty nothing loads.
 (function () {
-  var PIXEL_ID = "";
+  var PIXEL_ID = "4282845905182531";
   var PRICE = { value: 29, currency: "USD" };
   window.belladitTrack = function () {};
   if (!PIXEL_ID) return;
