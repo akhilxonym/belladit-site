@@ -4,20 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy · Belladit</title>
-<link rel="icon" href="icon96.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#fbf8f3;color:#1f1711;font:17px/1.65 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;padding:48px 18px}
-main{max-width:720px;margin:0 auto}
-h1{font:600 italic 44px/1.1 Didot,"Bodoni Moda",Georgia,serif;margin:0 0 6px}
-h2{font-size:20px;margin:30px 0 6px}
-a{color:#9a6b17}
-p,li{color:#3d3128}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0d);--ink:light-dark(#0b0b0d,#f4f4f5);--mute:light-dark(#5d5d66,#a1a1aa);--line:light-dark(#e7e7ea,#26262b)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;padding:0 max(5vw,16px) 64px}
+header{max-width:720px;margin:0 auto;height:64px;display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-decoration:none;color:inherit}
+.logo img{width:30px;height:30px}
+main{max-width:720px;margin:0 auto;padding-top:48px}
+h1{font:800 clamp(40px,6vw,56px)/1.04 "Inter Tight",Inter,sans-serif;letter-spacing:-.035em;margin:0 0 8px}
+h2{font:700 21px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;margin:34px 0 6px}
+a{color:#e0281d}
+p,li{color:var(--mute)}
 </style>
 <script src="pixel.js"></script>
 </head>
 <body data-page="privacy">
+<header><a class="logo" href="./"><img src="logo.svg" alt="">Belladit</a></header>
 <main>
-  <p><a href="./">← Belladit</a></p>
   <h1>Privacy</h1>
   <p>Last updated 13 December 2026.</p>
 

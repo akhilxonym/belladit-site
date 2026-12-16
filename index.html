@@ -4,319 +4,540 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Belladit</title>
-<meta name="claude:search" content="Product website for Belladit, a video editor that Claude runs on your own computer for Reels, Shorts and talking-head videos. Visitors read what it does, buy a one-time lifetime license, and follow step-by-step install and usage instructions for Mac and Windows. Dark espresso and gold design with a mock chat and phone preview, like a software landing page with a setup guide.">
-<link rel="icon" href="icon96.png">
+<meta name="claude:search" content="Product website for Belladit, a video editor that Claude runs on your own computer: it turns talking clips and trip footage into finished Reels and Shorts. Visitors watch example reels playing in phone frames, see what it does, buy a one-time lifetime license and follow install steps for Mac and Windows. Clean white Apple-style software landing page with a black showcase band and a red record-button accent.">
+<meta name="description" content="Belladit is the video editor Claude runs on your computer. Ask for a Reel in plain words and get a finished, captioned, cinematic MP4. Buy once, Mac and Windows.">
+<meta property="og:title" content="Belladit turns Claude into your video editor">
+<meta property="og:description" content="Talk to Claude. Get a finished Reel. Your footage never leaves your computer.">
+<meta property="og:image" content="media/welcome.jpg">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
- --bg:light-dark(#ffffff,#15100c);--ink:light-dark(#1f1711,#f3ebe1);--mute:light-dark(#6a5b4f,#b8a999);
- --line:light-dark(#e9e0d4,#33281f);--soft:light-dark(#f7f2ea,#1e1712);--gold:#d4a24c;--goldi:light-dark(#9a6b17,#e2b866);
- --deep:#20150f;--deep2:#3b281b}
+ --bg:light-dark(#ffffff,#0b0b0d);--ink:light-dark(#0b0b0d,#f4f4f5);--mute:light-dark(#5d5d66,#a1a1aa);
+ --line:light-dark(#e7e7ea,#26262b);--soft:light-dark(#f5f5f7,#141417);--card:light-dark(#ffffff,#17171b);
+ --red:#ff3b30;--redi:light-dark(#e0281d,#ff5a50);--night:#0b0b0d;--night2:#17171b}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip}
-a{color:var(--goldi)}
-img{max-width:100%}
-h1,h2,h3{line-height:1.08;margin:0 0 .4em}
-h1{font:600 clamp(38px,5.4vw,58px)/1.04 "Bodoni Moda",Didot,Georgia,serif;font-style:italic;letter-spacing:-.01em}
-h2{font:600 clamp(30px,3.6vw,42px)/1.08 "Bodoni Moda",Didot,Georgia,serif;font-style:italic}
-h3{font-size:18px;font-weight:700}
-p{margin:.35em 0 .8em}
-code{font:14px/1.4 ui-monospace,Menlo,Consolas,monospace;background:var(--soft);border:1px solid var(--line);padding:1px 6px;border-radius:6px;overflow-wrap:anywhere}
-.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.wrap{max-width:1180px;margin:0 auto}
-.lede{font-size:18px;color:var(--mute);max-width:62ch}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px}
-.btn.gold{background:var(--gold);color:#20150f}
-.btn.gold:hover{background:#e4b45d}
-.btn.ghost{border:1.5px solid currentColor;color:inherit;background:transparent}
-.btn:focus-visible,button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;letter-spacing:-.025em;margin:0}
+h1{font-size:clamp(42px,6.4vw,84px);line-height:1;font-weight:800;letter-spacing:-.04em}
+h2{font-size:clamp(32px,4.4vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.035em}
+h3{font-size:20px;line-height:1.25;font-weight:700}
+p{margin:0}
+.band{padding-block:clamp(56px,8vw,120px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1200px;margin:0 auto}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--mute);max-width:640px;margin-top:18px}
+.center{text-align:center}.center .lede{margin-inline:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.red{background:var(--red);color:#fff}.btn.red:hover{background:#e8281d}
+.btn.line{border:1.5px solid var(--line);color:var(--ink);background:transparent}
+.btn.white{background:#fff;color:#0b0b0d}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:8px}
 
-/* nav + hero: always the deep brand ground */
-.top{background:radial-gradient(1200px 600px at 85% 10%,#5a3b25 0%,transparent 60%),linear-gradient(160deg,var(--deep2),var(--deep) 60%);color:#f5ead9}
-.top a{color:inherit}
-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;max-width:1180px;margin:0 auto;padding:18px max(5vw,16px)}
-nav .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 italic 24px "Bodoni Moda",Didot,Georgia,serif;color:#e9c27a}
-nav .logo img{width:34px;height:34px;border-radius:8px}
-nav .links{display:flex;gap:18px;margin-left:auto;flex-wrap:wrap;align-items:center}
-nav .links a{text-decoration:none;font-weight:500;font-size:15px;opacity:.9}
-nav .links .btn{min-height:40px;padding:0 16px;font-size:15px;opacity:1}
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;max-width:1180px;margin:0 auto;padding:clamp(20px,4vw,48px) max(5vw,16px) clamp(48px,7vw,96px)}
-.hero h1{color:#fff}
-.hero .lede{color:#e7d8c4}
-.price{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:22px 0 10px}
-.price small{color:#cdb99f;font-size:14px}
-.facts{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px;color:#d9c7ae;padding:0;list-style:none}
-.facts li::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--gold);margin-right:8px;vertical-align:middle}
-@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:28px;height:64px;padding-inline:max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-decoration:none}
+.logo img{width:30px;height:30px;border-radius:8px}
+.nav nav{display:flex;gap:24px;margin-left:auto;font-size:15px;color:var(--mute)}
+.nav nav a{text-decoration:none}.nav nav a:hover{color:var(--ink)}
+.nav .btn{min-height:38px;padding:0 18px;font-size:15px}
+@media(max-width:860px){.nav nav{display:none}.nav .btn{margin-left:auto}}
 
-/* the picture: chat + phone */
-.stage{position:relative;min-height:460px}
-.chat{position:absolute;left:0;top:10px;width:min(330px,62%);background:#fbf7f1;color:#2a2019;border-radius:16px;box-shadow:0 30px 60px -20px #0009;padding:14px;font-size:13.5px;z-index:2}
-.chat .bar{display:flex;gap:6px;margin-bottom:10px}.chat .bar i{width:10px;height:10px;border-radius:50%;background:#e2d6c6}
-.msg{padding:9px 12px;border-radius:12px;margin:8px 0;line-height:1.45}
-.msg.me{background:#2b1d14;color:#f6ead8;margin-left:18%}
-.msg.ai{background:#efe6da}
-.msg.ai b{color:#8a5a12}
-.tl{display:flex;height:18px;border-radius:5px;overflow:hidden;margin:8px 0 2px;background:#e8dccb}
-.tl span{background:#c99a45}.tl s{background:repeating-linear-gradient(45deg,#d9cbb7 0 4px,#efe5d7 4px 8px)}
-.tlcap{font-size:11.5px;color:#7a6a5c}
-.phone{position:absolute;right:0;top:0;width:min(250px,48%);aspect-ratio:9/18.5;border-radius:34px;background:#0e0a08;padding:9px;box-shadow:0 40px 70px -24px #000c,inset 0 0 0 2px #3a2b20}
-.screen{position:relative;height:100%;border-radius:26px;overflow:hidden;background:linear-gradient(#7fb2e5 0%,#b9d6ef 38%,#e9d9c0 39%,#c9b597 70%,#7d6a55 100%)}
-.screen .sky{position:absolute;inset:0 0 61% 0}
-.city{position:absolute;left:0;right:0;top:20%;height:20%;display:flex;align-items:flex-end;gap:3px;padding:0 6px}
-.city i{flex:1;background:linear-gradient(#8aa3bb,#6f879f);border-radius:2px 2px 0 0}
-.person{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:62%;height:56%}
-.person .head{position:absolute;left:31%;top:9%;width:38%;aspect-ratio:1/1.15;border-radius:45% 45% 42% 42%;background:linear-gradient(110deg,#c58d63,#9c6a47)}
-.person .cap{position:absolute;left:28%;top:3%;width:44%;width:46%;height:20%;border-radius:50% 50% 12% 12%;background:#1d1b1a}
-.person .body{position:absolute;left:0;right:0;bottom:0;height:62%;border-radius:46% 46% 0 0;background:linear-gradient(110deg,#3a2c24,#221914)}
-.caption{position:absolute;left:8%;right:8%;top:9%;text-align:center;color:#fff;text-shadow:0 2px 10px #0008}
-.caption small{display:block;font:700 9px/1 Inter,sans-serif;letter-spacing:.14em;opacity:.95}
-.caption b{font:600 italic 26px/1.05 "Bodoni Moda",Didot,Georgia,serif}
-.sub{position:absolute;left:10%;right:10%;bottom:20%;text-align:center;font:800 14px/1.2 Inter,sans-serif;color:#fff;text-shadow:0 2px 6px #000a}
-.sub em{font-style:normal;color:#ffd84d}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{background:#2b1d14;color:#f3e3c8;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
-.eg{position:absolute;left:0;bottom:0;font-size:12.5px;color:#cdb99f}
-@media(max-width:520px){.stage{min-height:400px}.chat{width:70%}.phone{width:52%}}
+/* hero */
+.hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--mute);border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.fine{font-size:14px;color:var(--mute);margin-top:16px}
+.stage{position:relative;height:clamp(460px,52vw,640px)}
+.phone{position:absolute;width:clamp(170px,17vw,236px);aspect-ratio:9/19.2;border-radius:clamp(26px,2.6vw,36px);background:#0b0b0d;padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08) inset}
+.phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:clamp(20px,2.1vw,29px);background:#111}
+.phone::after{content:"";position:absolute;top:13px;left:50%;width:30%;height:16px;transform:translateX(-50%);background:#0b0b0d;border-radius:99px}
+.stage .p1{left:2%;top:15%;transform:rotate(-7deg)}
+.stage .p2{left:31%;top:2%;z-index:2}
+.stage .p3{right:2%;top:15%;transform:rotate(7deg)}
+.chat{position:absolute;z-index:3;left:-2%;bottom:7%;width:min(330px,62%);background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px -18px rgba(0,0,0,.35);font-size:14.5px;line-height:1.45}
+.chat .me{background:var(--soft);border-radius:12px;padding:10px 12px}
+.chat .ai{display:flex;gap:10px;margin-top:12px;color:var(--mute)}
+.chat .ai b{color:var(--ink);font-weight:600}
+.dot{flex:none;width:22px;height:22px;border-radius:6px;background:var(--red);display:grid;place-items:center}
+.dot svg{width:12px;height:12px}
+.done{position:absolute;z-index:3;right:0;bottom:16%;display:flex;align-items:center;gap:8px;background:#0b0b0d;color:#fff;border-radius:999px;padding:9px 16px 9px 10px;font-size:14px;font-weight:600;box-shadow:0 16px 40px -14px rgba(0,0,0,.5)}
+.done i{width:22px;height:22px;border-radius:50%;background:#22c55e;display:grid;place-items:center;font-style:normal;font-size:13px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.stage{height:clamp(440px,120vw,560px);max-width:560px;width:100%;margin-inline:auto}.phone{width:clamp(140px,36vw,210px)}.stage .p2{left:50%;transform:translateX(-50%)}.chat{left:0;width:min(320px,78%)}.done{top:3%;bottom:auto;right:2%}}
 
-/* sections */
-.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:2px;margin-top:22px;border-radius:14px;overflow:hidden;background:var(--line)}
-.steps div{background:var(--bg);padding:18px}
-.steps b{display:block;font-size:17px;margin-bottom:4px}
-.steps span{color:var(--mute);font-size:15px}
-.soft{background:var(--soft)}
-.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
-.card{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:22px}
-.tabs{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px;margin:6px 0 18px}
-.tabs button{font:600 15px Inter,sans-serif;border:0;background:transparent;color:var(--ink);min-height:44px;padding:0 20px;border-radius:999px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--deep);color:#f5ead9}
-.os{display:none}.os.on{display:block}
-ol.big{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:14px}
-ol.big>li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px}
-ol.big>li::before{content:counter(s);width:44px;height:44px;border-radius:50%;background:var(--gold);color:#20150f;font:700 18px/44px Inter,sans-serif;text-align:center}
-ol.big h3{margin:6px 0 4px}
-.note{font-size:14.5px;color:var(--mute)}
-.say{display:block;background:var(--deep);color:#f6ead8;border-radius:12px;padding:12px 14px;margin:8px 0;font-size:15.5px}
-.copy{float:right;margin:-2px -4px 0 8px;font:600 12px Inter,sans-serif;background:#ffffff1f;color:#f6ead8;border:1px solid #ffffff40;border-radius:999px;padding:4px 10px;cursor:pointer;min-height:28px}
-table{width:100%;border-collapse:collapse;font-size:15.5px}
-th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-th{font-size:14px;color:var(--mute);font-weight:600}
-.tbl{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:14px}
-details{background:var(--bg);border:1px solid var(--line);border-radius:12px;margin:10px 0}
-summary{cursor:pointer;padding:14px 16px;font-weight:600;min-height:44px}
-details>div{padding:0 16px 14px}
-.cta{background:linear-gradient(160deg,var(--deep2),var(--deep));color:#f5ead9;text-align:center}
-.cta h2{color:#fff}.cta .lede{color:#e2d2bc;margin-inline:auto}
-footer{background:var(--deep);color:#bfae98;font-size:14px}
-footer a{color:#e9c27a}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
-.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.scroll a{flex:none;text-decoration:none;font-size:14px;font-weight:600;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 14px;background:var(--bg)}
-@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+/* trust row */
+.trust{border-block:1px solid var(--line);padding-block:22px}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 24px;font-size:15px;font-weight:500;color:var(--mute)}
+@media(max-width:860px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trust span{display:flex;align-items:center;gap:10px}
+.trust svg{width:20px;height:20px;color:var(--ink)}
+
+/* showcase */
+.dark{background:var(--night);color:#f4f4f5}
+.dark .lede{color:#a1a1aa}
+.reels{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:max(5vw,16px);padding:44px max(5vw,16px) 8px;margin-inline:calc(-1*max(5vw,16px));scrollbar-width:none}
+.reels::-webkit-scrollbar{display:none}
+.reel{flex:none;width:clamp(200px,21vw,260px);scroll-snap-align:start}
+.reel .phone{position:relative;width:100%}
+.reel p{margin-top:16px;font-weight:600;color:#f4f4f5}
+.reel small{display:block;color:#8b8b94;font-size:14px;font-weight:400}
+.hint{font-size:14px;color:#8b8b94;margin-top:18px}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:56px}
+.step{background:var(--soft);border-radius:24px;padding:28px;display:flex;flex-direction:column;gap:12px}
+.step .n{width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 17px "Inter Tight",sans-serif}
+.step p{color:var(--mute)}
+.say{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--ink)}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* bento */
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;margin-top:56px}
+.tile{background:var(--soft);border-radius:28px;padding:30px;display:flex;flex-direction:column;gap:10px;overflow:hidden;position:relative}
+.tile p{color:var(--mute)}
+.tile.w3{grid-column:span 3}.tile.w2{grid-column:span 2}.tile.w4{grid-column:span 4}
+.tile.ink{background:var(--night);color:#f4f4f5}.tile.ink p{color:#a1a1aa}
+.tile.red{background:var(--red);color:#fff}.tile.red p{color:#ffe1de}
+.ic{width:44px;height:44px;border-radius:14px;background:var(--card);display:grid;place-items:center;margin-bottom:6px}
+.ic svg{width:22px;height:22px}
+.tile.ink .ic{background:#26262b}.tile.red .ic{background:rgba(255,255,255,.18)}
+.wave{display:flex;align-items:center;gap:3px;height:58px;margin-top:auto;padding-top:14px}
+.wave i{flex:1;border-radius:3px;background:#3a3a42}
+.wave i.cut{background:repeating-linear-gradient(135deg,#ff3b30 0 4px,transparent 4px 8px);opacity:.9}
+.caps{margin-top:auto;padding-top:14px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.caps span{background:#fff;color:#0b0b0d;font:800 19px "Inter Tight",sans-serif;padding:6px 12px;border-radius:8px;letter-spacing:-.01em}
+.caps span b{color:var(--red)}
+.looks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:auto;padding-top:14px}
+.looks div{aspect-ratio:1;border-radius:12px;background:url(media/chicago.jpg) center 40%/cover}
+.looks span{display:block;font-size:13px;color:var(--mute);margin-top:6px;text-align:center}
+@media(max-width:960px){.bento{grid-template-columns:repeat(2,minmax(0,1fr))}.tile.w3,.tile.w2,.tile.w4{grid-column:span 2}}
+@media(min-width:600px) and (max-width:960px){.tile.w2{grid-column:span 1}}
+
+/* split */
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:56px}
+.use{border:1px solid var(--line);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:14px}
+.use ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.use li{display:flex;gap:10px;color:var(--mute)}
+.use li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.use .say{margin-top:auto}
+@media(max-width:860px){.split{grid-template-columns:1fr}}
+
+/* privacy */
+.private .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.facts{display:grid;gap:14px}
+.fact{display:flex;gap:16px;align-items:flex-start;border-top:1px solid #26262b;padding-top:16px}
+.fact b{display:block;color:#f4f4f5;font-weight:600}
+.fact span{color:#a1a1aa}
+.fact svg{flex:none;width:24px;height:24px;color:var(--red);margin-top:2px}
+@media(max-width:860px){.private .wrap{grid-template-columns:1fr}}
+
+/* pricing */
+.price{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:20px;margin-top:56px;align-items:stretch}
+.card{border:1px solid var(--line);border-radius:28px;padding:36px;background:var(--card)}
+.card.main{border:2px solid var(--ink);display:flex;flex-direction:column;gap:18px}
+.amt{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.amt b{font:800 clamp(56px,6vw,76px)/1 "Inter Tight",sans-serif;letter-spacing:-.04em}
+.amt span{color:var(--mute);font-size:17px}
+.card ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.card li{display:flex;gap:10px}
+.card li::before{content:"";flex:none;width:18px;height:18px;margin-top:4px;border-radius:50%;background:var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/11px no-repeat}
+.card.main .btn{width:100%;margin-top:auto}
+.vs h3{margin-bottom:18px}
+.bars{display:grid;gap:14px}
+.bar div{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.bar div span{color:var(--mute)}
+.bar i{display:block;height:12px;border-radius:99px;background:var(--line)}
+.bar i.me{background:var(--red)}
+.vs p{font-size:14px;color:var(--mute);margin-top:16px}
+@media(max-width:860px){.price{grid-template-columns:1fr}}
+
+/* install */
+.tabs{display:inline-flex;background:var(--soft);border-radius:999px;padding:4px;margin-top:36px}
+.tabs button{border:0;background:transparent;color:var(--mute);font:600 15px Inter,sans-serif;padding:10px 22px;border-radius:999px;min-height:44px;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+ol.os{display:none;list-style:none;padding:0;margin:28px 0 0;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));counter-reset:s}
+ol.os.on{display:grid}
+ol.os li{counter-increment:s;background:var(--card);border-radius:22px;padding:24px;display:flex;flex-direction:column;gap:8px}
+ol.os li::before{content:counter(s);width:34px;height:34px;border-radius:10px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:700 15px "Inter Tight",sans-serif;margin-bottom:6px}
+ol.os li span{color:var(--mute);font-size:15px}
+@media(max-width:960px){ol.os{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){ol.os{grid-template-columns:1fr}}
+.need{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;margin-top:20px}
+.box{border:1px solid var(--line);border-radius:22px;padding:24px}
+.box h3{font-size:17px;margin-bottom:10px}
+.box p,.box li{color:var(--mute);font-size:15px}
+.box ul{margin:0;padding-left:18px;display:grid;gap:6px}
+@media(max-width:860px){.need{grid-template-columns:1fr}}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+code,.mono{font:14px ui-monospace,"SF Mono",Menlo,Consolas,monospace;overflow-wrap:anywhere}
+.prompt{display:flex;align-items:center;gap:12px;background:var(--night);color:#f4f4f5;border-radius:16px;padding:14px 14px 14px 18px;font-size:15px;margin-top:10px}
+.prompt span{flex:1}
+.prompt .copy{flex:none;border:0;background:#26262b;color:#fff;font:600 14px Inter,sans-serif;border-radius:10px;padding:0 14px;min-height:38px;cursor:pointer}
+
+/* faq */
+.qa{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,80px)}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:18px 0;font-weight:600;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 24px/1 Inter,sans-serif;color:var(--mute);transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details div{padding:0 0 18px;color:var(--mute)}
+@media(max-width:860px){.qa{grid-template-columns:1fr}}
+
+/* final */
+.final{background:var(--red);color:#fff;text-align:center}
+.final .lede{color:#ffe1de;margin-inline:auto}
+.final .cta{justify-content:center}
+footer{padding-block:36px;font-size:14px;color:var(--mute)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between}
+footer a{color:var(--ink)}
+footer p{max-width:620px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script src="pixel.js"></script>
 </head>
 <body data-page="home">
 
-<div class="top">
-  <nav>
-    <a class="logo" href="#top"><img src="icon96.png" alt="">Belladit</a>
-    <div class="links">
-      <a href="#how">How it works</a>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top"><img src="logo.svg" alt="">Belladit</a>
+    <nav aria-label="Main">
+      <a href="#showcase">Examples</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
       <a href="#install">Install</a>
-      <a href="#use">Using it</a>
       <a href="#help">Help</a>
-      <a class="btn gold" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy</a>
-    </div>
-  </nav>
+    </nav>
+    <a class="btn red" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy Belladit</a>
+  </div>
+</header>
 
-  <header class="hero" id="top">
+<main id="top">
+<section class="band hero">
+  <div class="wrap">
     <div>
-      <h1>Talk to Claude. Get a finished Reel.</h1>
-      <p class="lede">Belladit is a video editor that Claude runs on your own computer. Say what you want, and it cuts the pauses and repeated takes, captions the moments that matter, adds music that fits, cleans up your voice and exports the MP4.</p>
-      <div class="price">
-        <a class="btn gold" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy once · $29 / ₹2,499</a>
-        <a class="btn ghost" href="#install">How to install</a>
+      <span class="pill"><i></i>An MCP extension for the Claude desktop app</span>
+      <h1>Belladit turns Claude into your video editor.</h1>
+      <p class="lede">Claude can't edit video on its own. Add Belladit and it can: just ask for a Reel. Belladit picks your best shots, cuts the pauses, adds captions, music and a cinematic look on your own computer, and hands back an MP4 ready to post.</p>
+      <div class="cta">
+        <a class="btn red" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy once · $29</a>
+        <a class="btn line" href="#showcase">See what it makes</a>
       </div>
-      <ul class="facts">
-        <li>Buy once, lifetime access</li><li>2 computers per key</li><li>Mac and Windows</li><li>Your footage never leaves your computer</li>
-      </ul>
+      <p class="fine">Lifetime license · Mac and Windows · ₹2,499 in India</p>
     </div>
-
-    <div class="stage" aria-label="Example: a Claude chat asking Belladit for a Reel, beside the finished vertical video">
+    <div class="stage" aria-label="Reels made with Belladit">
+      <div class="phone p1"><video src="media/hyperlapse.mp4" poster="media/hyperlapse.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="phone p2"><video src="media/panels.mp4" poster="media/panels.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
+      <div class="phone p3"><video src="media/chicago.mp4" poster="media/chicago.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
       <div class="chat">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div class="msg me">Make a Reel from my NYC clip, cut the pauses and add a title</div>
-        <div class="msg ai">Done. I cut <b>14 pauses</b> and one repeated take (<b>0:42 → 0:31</b>), added a title and captions on the key lines, and a calm acoustic track. Saved to Movies › Belladit.</div>
-        <div class="tl" aria-hidden="true"><span style="flex:9"></span><s style="flex:2"></s><span style="flex:7"></span><s style="flex:1"></s><span style="flex:11"></span><s style="flex:3"></s><span style="flex:8"></span></div>
-        <div class="tlcap">Gold: kept · striped: pauses and repeats cut</div>
-        <div class="chips"><span>Pauses cut</span><span>Voice cleaned</span><span>Captions</span><span>Music added</span></div>
+        <div class="me">Make Reels from my trip folder. Sharp shots only, cinematic, small text.</div>
+        <div class="ai"><span class="dot"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="12" r="7"/></svg></span><span><b>Edited with Belladit.</b> 3 Reels in 4K, saved to Movies › Belladit, with a song to add and a caption for each.</span></div>
       </div>
-      <div class="phone" aria-hidden="true">
-        <div class="screen">
-          <div class="city"><i style="height:55%"></i><i style="height:80%"></i><i style="height:40%"></i><i style="height:95%"></i><i style="height:62%"></i><i style="height:74%"></i><i style="height:48%"></i><i style="height:88%"></i></div>
-          <div class="caption"><small>DAY ONE IN</small><b>New York City</b></div>
-          <div class="person"><div class="body"></div><div class="head"></div><div class="cap"></div></div>
-          <div class="sub">the line was <em>worth it</em></div>
-        </div>
-      </div>
-      <p class="eg">Example of an edit</p>
+      <div class="done"><i>✓</i>Ready to post</div>
     </div>
-  </header>
+  </div>
+</section>
+
+<div class="trust band">
+  <div class="wrap">
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>Footage never leaves your computer</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Buy once, keep it for life</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>Mac and Windows</span>
+    <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>Exports up to 4K</span>
+  </div>
 </div>
 
+<section class="band dark" id="showcase">
+  <div class="wrap">
+    <h2>Made with Belladit. From one folder of trip footage.</h2>
+    <p class="lede">Every Reel below came from the same New York, Boston and Chicago trip. One request to Claude, no timeline, no editing app.</p>
+    <div class="reels" id="reels"></div>
+    <p class="hint">Swipe for more. Shown muted; each Reel comes with a song to add when you post.</p>
+  </div>
+</section>
+
 <section class="band" id="how">
+  <div class="wrap center">
+    <h2>One sentence. A whole edit.</h2>
+    <p class="lede">You talk to Claude the way you'd brief an editor. Belladit does the work on your computer and tells you exactly what it changed.</p>
+  </div>
+  <div class="wrap steps">
+    <div class="step"><span class="n">1</span><h3>Ask in plain words</h3><p>Drop in a clip or a whole folder. Say the mood, the length, the text you want, or nothing at all.</p><div class="say">"Turn my Bali folder into a 15-second Reel. Golden-hour shots."</div></div>
+    <div class="step"><span class="n">2</span><h3>Belladit edits</h3><p>It finds the sharp moments, trims, captions, grades the colour and checks a few frames before exporting.</p><div class="say">"Picked 9 sharp shots, cut 14 pauses, added a title."</div></div>
+    <div class="step"><span class="n">3</span><h3>Post it</h3><p>You get a finished MP4, plus a song to pick in Instagram and a caption that gets comments.</p><div class="say">"Saved to Movies › Belladit. Want a second version?"</div></div>
+  </div>
+</section>
+
+<section class="band" id="features" style="padding-top:0">
   <div class="wrap">
-    <h2>What Belladit does</h2>
-    <p class="lede">You keep talking to Claude like a person. Belladit does the editing on your computer, step by step, and tells you exactly what it changed.</p>
-    <div class="steps">
-      <div><b>Cuts pauses</b><span>Removes dead air between sentences, keeping a natural rhythm.</span></div>
-      <div><b>Removes repeats</b><span>Finds lines you said twice and keeps the better take, then tells you what went.</span></div>
-      <div><b>Cleans your voice</b><span>Less background noise, steadier level, optionally a little deeper.</span></div>
-      <div><b>Captions what matters</b><span>A bold title for your subject and captions on the important lines, not every word.</span></div>
-      <div><b>Adds music</b><span>Picks a royalty-free track that suits the mood and gives you the credit line.</span></div>
-      <div><b>Exports</b><span>Vertical 9:16 for Reels and Shorts, or your original shape, as an MP4.</span></div>
+    <h2>Everything an editor does. Done for you.</h2>
+    <div class="bento">
+      <div class="tile w4 ink">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M6 4v16M18 4v16M6 12h12"/></svg></span>
+        <h3>Cuts pauses and repeated takes</h3>
+        <p>Dead air and the line you said twice disappear, keeping a natural rhythm. Claude tells you exactly what went.</p>
+        <div class="wave" aria-hidden="true" id="wave"></div>
+      </div>
+      <div class="tile w2 red">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></span>
+        <h3>Picks your sharpest shots</h3>
+        <p>It scores every clip for blur and skips the soft ones, so nothing fuzzy makes the cut.</p>
+      </div>
+      <div class="tile w2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h10M4 17h13"/></svg></span>
+        <h3>Captions that matter</h3>
+        <p>A bold title for your subject and captions on the important lines, not every word.</p>
+        <div class="caps" aria-hidden="true"><span>the line was <b>worth it</b></span></div>
+      </div>
+      <div class="tile w4">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18z" fill="currentColor"/></svg></span>
+        <h3>Cinematic looks, not filters</h3>
+        <p>Film grades, grain, letterbox framing, smooth transitions and titles that read on any background.</p>
+        <div class="looks" aria-hidden="true" id="looks"></div>
+      </div>
+      <div class="tile w2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>
+        <h3>Music that fits</h3>
+        <p>A royalty-free track chosen for the mood, with the credit line, or a song to add in Instagram.</p>
+      </div>
+      <div class="tile w2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+        <h3>A cleaner voice</h3>
+        <p>Less background noise and a steadier level, at the loudness Reels and Shorts expect.</p>
+      </div>
+      <div class="tile w2">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span>
+        <h3>Change anything by asking</h3>
+        <p>"Make the title bigger." "Calmer music." "Undo that." Every export is a new file.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="band soft" id="install">
+<section class="band" style="background:var(--soft)">
   <div class="wrap">
-    <h2>Install in 5 minutes</h2>
-    <p class="lede">After you buy, the confirmation page shows your <b>license key</b> (it starts with <code>BELLADIT-</code>) and the <b>downloads</b>. Polar also emails you a link back to them.</p>
-    <div class="scroll" style="margin:4px 0 10px"><a href="#need">What you need</a><a href="#steps">Install steps</a><a href="#first">First video</a></div>
+    <h2>Built for both kinds of Reel.</h2>
+    <div class="split">
+      <div class="use" style="background:var(--card)">
+        <h3>Talking videos</h3>
+        <p style="color:var(--mute)">Reviews, tips, vlogs, explainers. You talk; Belladit makes it tight and easy to watch.</p>
+        <ul><li>Pauses and retakes removed</li><li>Captions on the lines that matter</li><li>Voice cleaned, level set</li><li>Vertical 9:16 or your original shape</li></ul>
+        <div class="say">"Make a Reel from my review, cut the pauses and add a title."</div>
+      </div>
+      <div class="use" style="background:var(--card)">
+        <h3>Travel and city footage</h3>
+        <p style="color:var(--mute)">A camera roll full of clips becomes Reels that look like they were cut by a pro.</p>
+        <ul><li>Sharp shots picked from a whole folder</li><li>Cinematic grade, framing and transitions</li><li>Titles in the styles people are watching now</li><li>Several Reels from one trip, in 4K</li></ul>
+        <div class="say">"Use my trip folder. Give me 5 different Reels."</div>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <div class="grid2" id="need" style="margin:18px 0 26px">
-      <div class="card"><h3>What you need</h3>
-        <p>The <b>Claude desktop app</b>, signed in to your own Claude plan. Get it at <a href="https://claude.ai/download">claude.ai/download</a>.</p>
-        <p>macOS 13 or later, or Windows 10/11 (64-bit), with about 2 GB of free space.</p></div>
-      <div class="card"><h3>Which file do I download?</h3>
-        <div class="tbl"><table>
-          <tr><th>Your computer</th><th>File</th></tr>
-          <tr><td>Mac, Apple Silicon (M1–M4)</td><td><code>…darwin-arm64.mcpb</code></td></tr>
-          <tr><td>Mac, Intel</td><td><code>…darwin-x64.mcpb</code></td></tr>
-          <tr><td>Windows 10 or 11</td><td><code>…win32-x64.mcpb</code></td></tr>
+<section class="band dark private">
+  <div class="wrap">
+    <div>
+      <h2>Your footage stays on your computer.</h2>
+      <p class="lede">Belladit edits on your machine. No uploads, no waiting for a server, no file-size limits, and nothing personal in your clips goes anywhere.</p>
+    </div>
+    <div class="facts">
+      <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><div><b>Edits locally</b><span>Speech is transcribed on your computer, too.</span></div></div>
+      <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg><div><b>Online only when needed</b><span>To check your license, download the speech model once and search for music.</span></div></div>
+      <div class="fact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Works offline for 30 days</b><span>Your key is checked about once a week.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="pricing">
+  <div class="wrap center">
+    <h2>Pay once. Keep it for life.</h2>
+    <p class="lede">No subscription. Your key never expires and works on two computers.</p>
+  </div>
+  <div class="wrap price">
+    <div class="card main">
+      <h3>Belladit lifetime</h3>
+      <div class="amt"><b>$29</b><span>one payment · ₹2,499 in India</span></div>
+      <ul>
+        <li>Every feature, with updates in the customer portal</li>
+        <li>License for 2 computers</li>
+        <li>Mac (Apple Silicon and Intel) and Windows</li>
+        <li>Exports up to 4K</li>
+        <li>Royalty-free music search included</li>
+      </ul>
+      <a class="btn red" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy Belladit</a>
+      <p class="fine" style="margin:0">Needs the Claude desktop app and your own Claude plan.</p>
+    </div>
+    <div class="card vs">
+      <h3>What a year of editing costs</h3>
+      <div class="bars" id="bars"></div>
+      <p>Monthly prices are typical published plans for AI video editors, about $10 to $30 a month.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="install" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Install in five minutes.</h2>
+    <p class="lede">After you buy, the confirmation page shows your license key (it starts with <span class="mono">BELLADIT-</span>) and the downloads. Polar also emails you a link back to them.</p>
+    <div class="tabs" role="tablist"><button data-os="mac" aria-selected="true">Mac</button><button data-os="win" aria-selected="false">Windows</button></div>
+    <ol class="os on" data-os="mac">
+      <li><b>Open the Claude app</b><span>Make sure it's up to date: Claude menu › Check for Updates.</span></li>
+      <li><b>Double-click the .mcpb file</b><span>It's in Downloads. Claude opens an install window. Nothing happens? Drag the file onto Settings › Extensions.</span></li>
+      <li><b>Click Install, paste your key</b><span>Leave Export folder empty to save videos in Movies › Belladit.</span></li>
+      <li><b>Switch it on</b><span>Settings › Extensions › Belladit on. If macOS says "ffmpeg can't be opened", allow it in Privacy &amp; Security.</span></li>
+    </ol>
+    <ol class="os" data-os="win">
+      <li><b>Open the Claude app</b><span>Make sure it's up to date: Help › Check for Updates.</span></li>
+      <li><b>Double-click the .mcpb file</b><span>It's in Downloads. Claude opens an install window. Nothing happens? Drag the file onto Settings › Extensions.</span></li>
+      <li><b>Click Install, paste your key</b><span>Leave Export folder empty to save videos in Videos › Belladit.</span></li>
+      <li><b>Allow it and switch it on</b><span>If Windows Security asks about ffmpeg.exe or node.exe, choose Allow. Then turn Belladit on in Settings › Extensions.</span></li>
+    </ol>
+    <div class="need">
+      <div class="box">
+        <h3>What you need</h3>
+        <ul><li>The <a href="https://claude.ai/download">Claude desktop app</a>, signed in to your own Claude plan</li><li>macOS 13 or later, or Windows 10/11 (64-bit)</li><li>About 2 GB of free space</li></ul>
+      </div>
+      <div class="box">
+        <h3>Which file do I download?</h3>
+        <div class="scroll"><table>
+          <thead><tr><th>Your computer</th><th>File ends in</th></tr></thead>
+          <tbody>
+            <tr><td>Mac, Apple Silicon (M1–M4)</td><td class="mono">darwin-arm64.mcpb</td></tr>
+            <tr><td>Mac, Intel</td><td class="mono">darwin-x64.mcpb</td></tr>
+            <tr><td>Windows 10 or 11</td><td class="mono">win32-x64.mcpb</td></tr>
+          </tbody>
         </table></div>
-        <p class="note">Which Mac? Apple menu › About This Mac. "Chip: Apple M…" is Apple Silicon; "Processor: Intel" is Intel.</p></div>
+        <p style="margin-top:10px">Which Mac? Apple menu › About This Mac: "Chip: Apple M…" is Apple Silicon.</p>
+      </div>
     </div>
-
-    <div id="steps" class="tabs" role="tablist" aria-label="Choose your computer">
-      <button role="tab" id="t-mac" aria-selected="true" data-os="mac">Mac</button>
-      <button role="tab" id="t-win" aria-selected="false" data-os="win">Windows</button>
-    </div>
-
-    <ol class="big os on" data-os="mac">
-      <li><div><h3>Open the Claude app</h3><p>Make sure it's up to date: Claude menu › Check for Updates.</p></div></li>
-      <li><div><h3>Double-click the .mcpb file</h3><p>It's in your <b>Downloads</b> folder. Claude opens an install window for Belladit.</p><p class="note">Nothing happens? In Claude open Settings › Extensions and drag the file onto that window.</p></div></li>
-      <li><div><h3>Click Install and paste your key</h3><p>Paste your license key into the <b>License key</b> box. Leave Export folder empty to save videos in <b>Movies › Belladit</b>.</p></div></li>
-      <li><div><h3>Check it's switched on</h3><p>Settings › Extensions › Belladit should be <b>on</b>. Then start a new chat.</p><p class="note">If macOS says "ffmpeg can't be opened", go to System Settings › Privacy &amp; Security and click Allow Anyway.</p></div></li>
-    </ol>
-    <ol class="big os" data-os="win">
-      <li><div><h3>Open the Claude app</h3><p>Make sure it's up to date: Help › Check for Updates.</p></div></li>
-      <li><div><h3>Double-click the .mcpb file</h3><p>It's in your <b>Downloads</b> folder. Claude opens an install window for Belladit.</p><p class="note">Nothing happens? In Claude open Settings › Extensions and drag the file onto that window.</p></div></li>
-      <li><div><h3>Click Install and paste your key</h3><p>Paste your license key into the <b>License key</b> box. Leave Export folder empty to save videos in <b>Videos › Belladit</b>.</p></div></li>
-      <li><div><h3>Allow it and switch it on</h3><p>If Windows Security asks about <code>ffmpeg.exe</code> or <code>node.exe</code>, choose <b>Allow</b>. Then check Settings › Extensions › Belladit is <b>on</b> and start a new chat.</p></div></li>
-    </ol>
   </div>
 </section>
 
-<section class="band" id="first">
-  <div class="wrap grid2" style="align-items:start">
+<section class="band" id="using">
+  <div class="wrap qa">
     <div>
-      <h2>Your first video</h2>
-      <p class="lede">Start a new chat in Claude and ask in plain words. Give the full path to your video, or drag the file into the chat.</p>
-      <p>Claude first asks whether you'd like royalty-free background music. Then it edits, shows you a few frames, exports, and tells you where the file is.</p>
-      <p class="note">The very first edit downloads Belladit's speech model (about 500 MB) once, so give it a few extra minutes. If you add music, paste the credit line Claude gives you into your post.</p>
+      <h2>Your first Reel.</h2>
+      <p class="lede">Start a new chat in Claude and ask in plain words. Give the full path to your video or folder, or drag it into the chat.</p>
+      <div class="prompt"><span id="p-mac">Make a Reel from ~/Movies/my-clip.mp4, cut the pauses and add a title</span><button class="copy" data-for="p-mac">Copy</button></div>
+      <p class="fine">Mac: hold Option, right-click the file › Copy as Pathname.</p>
+      <div class="prompt"><span id="p-win">Make a Reel from C:\Users\you\Videos\my-clip.mp4, cut the pauses and add a title</span><button class="copy" data-for="p-win">Copy</button></div>
+      <p class="fine">Windows: right-click the file › Copy as path. The first edit downloads the speech model (about 500 MB) once.</p>
     </div>
     <div>
-      <h3>On a Mac</h3>
-      <span class="say"><button class="copy" type="button">Copy</button>Make a Reel from ~/Movies/my-clip.mp4, cut the pauses and add a title</span>
-      <p class="note">Copy a file's path: hold Option, right-click the file › Copy "…" as Pathname.</p>
-      <h3 style="margin-top:18px">On Windows</h3>
-      <span class="say"><button class="copy" type="button">Copy</button>Make a Reel from C:\Users\you\Videos\my-clip.mp4, cut the pauses and add a title</span>
-      <p class="note">Copy a file's path: right-click the file › Copy as path.</p>
+      <h3 style="margin-bottom:6px">Change anything by asking</h3>
+      <p style="color:var(--mute);margin-bottom:10px">Keep talking in the same chat, then ask Claude to export again.</p>
+      <div class="scroll"><table class="stack">
+        <thead><tr><th>You want</th><th>Say</th></tr></thead>
+        <tbody id="asks"></tbody>
+      </table></div>
     </div>
   </div>
 </section>
 
-<section class="band soft" id="use">
-  <div class="wrap">
-    <h2>Change anything by asking</h2>
-    <p class="lede">Keep talking in the same chat, then ask Claude to export again. Each export is a new file, so earlier versions stay.</p>
-    <div class="tbl"><table class="stack">
-      <thead><tr><th>You want</th><th>Say</th></tr></thead>
-      <tbody id="asks"></tbody>
-    </table></div>
-  </div>
-</section>
-
-<section class="band" id="license">
-  <div class="wrap">
-    <h2>Your license</h2>
-    <div class="grid2" style="margin-top:14px">
-      <div class="card"><h3>Lifetime access</h3><p>One payment, no subscription. Your license key never expires.</p></div>
-      <div class="card"><h3>Two computers per key</h3><p>Install on a Mac and a PC, or a laptop and a desktop, and paste the same key on each.</p></div>
-      <div class="card"><h3>Moving to a new computer</h3><p>On the old one tell Claude <i>"Deactivate my Belladit license"</i>. Lost the old computer? Remove it in the customer portal.</p></div>
-      <div class="card"><h3>Works offline</h3><p>Belladit checks your key about once a week and keeps working for 30 days without internet.</p></div>
-      <div class="card"><h3>Updates and lost keys</h3><p>Your key and the latest downloads are always in the <a href="https://polar.sh/belladit/portal">customer portal</a>. Sign in with the email you bought with.</p></div>
+<section class="band" id="help" style="background:var(--soft)">
+  <div class="wrap qa">
+    <div>
+      <h2>Questions.</h2>
+      <p class="lede">Something not working? First ask Claude <i>"Run belladit_status"</i>. It shows the version, your license and whether the video engine works.</p>
+      <p class="fine">Still stuck? Reply to your purchase receipt email with what <i>belladit_status</i> said and what you asked Claude. Please don't send your license key.</p>
     </div>
-  </div>
-</section>
-
-<section class="band soft" id="help">
-  <div class="wrap">
-    <h2>If something goes wrong</h2>
-    <p class="lede">First ask Claude <i>"Run belladit_status"</i>. It shows the version, your license and whether the video engine works.</p>
     <div id="faq"></div>
-    <p style="margin-top:18px"><b>Still stuck?</b> Reply to your purchase receipt email with the output of <i>belladit_status</i> and what you asked Claude. Please don't send your license key.</p>
   </div>
 </section>
 
-<section class="band cta">
+<section class="band final">
   <div class="wrap">
-    <h2>Edit your next Reel by asking for it</h2>
-    <p class="lede">Pay once, $29 / ₹2,499, and keep it for life: no subscription, and your key never expires. License for 2 computers, Mac and Windows downloads included.</p>
-    <p style="margin-top:20px"><a class="btn gold" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy Belladit</a></p>
+    <h2>Your next Reel is one sentence away.</h2>
+    <p class="lede">$29 once, yours for life. Mac and Windows, two computers.</p>
+    <div class="cta"><a class="btn white" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy Belladit</a></div>
   </div>
 </section>
+</main>
 
-<footer class="band" style="padding-block:28px">
+<footer class="band">
   <div class="wrap">
     <span>© 2026 Belladit · <a href="https://polar.sh/belladit/portal">Customer portal</a> · <a href="privacy.html">Privacy</a></span>
-    <span>Belladit runs on your computer and goes online only to check your license, download its speech model once and find music. It works with Claude but is not made, endorsed or sponsored by Anthropic.</span>
+    <p>Belladit runs on your computer and goes online only to check your license, download its speech model once and find music. It works with Claude but is not made, endorsed or sponsored by Anthropic.</p>
   </div>
 </footer>
 
 <script>
 {
+  const reels = [
+    ["welcome", "Welcome to New York", "Movie-title opener"],
+    ["panels", "N-E-W Y-O-R-K", "One clip in every letter"],
+    ["oneday", "One day we should go", "Quote, then the trip"],
+    ["hyperlapse", "Hudson Yards at 8x", "Speed ramp with motion blur"],
+    ["boston", "When in Boston", "Blue hour, letterboxed"],
+    ["chicago", "Chicago, IL", "Handwritten city name"],
+    ["cinematic", "New York, but cinematic", "Whip-pan transitions"],
+    ["tiny", "Boston", "Golden hour, tiny title"]
+  ];
   const asks = [
     ["Keep it landscape", "Keep the original aspect ratio"],
-    ["A different text look", "Use the modern caption style · Make the title bigger"],
-    ["More or fewer captions", "Caption fewer lines · Add a caption when I mention the price"],
-    ["Different music", "Swap the music for something calmer · No music · Music a bit louder"],
-    ["Your voice", "Make my voice a bit deeper and cleaner · Use my original voice"],
+    ["A different look", "Make it more cinematic · Use a warmer grade"],
+    ["Different text", "Make the title bigger · Fewer captions"],
+    ["Different music", "Something calmer · No music · Music a bit louder"],
+    ["Your voice", "Make my voice a bit deeper and cleaner"],
     ["Put something back", "Put back the part where I talk about the queue"],
     ["Go back a step", "Undo that"],
-    ["See before exporting", "Show me a few frames before exporting"]
+    ["See before exporting", "Show me a few frames first"]
   ];
   const faq = [
+    ["Do I need to know video editing?", "No. You describe what you want and Claude does the editing with Belladit. You can keep asking for changes."],
+    ["What do I need to run it?", "The Claude desktop app with your own Claude plan, on macOS 13+ or Windows 10/11."],
+    ["Is this a subscription?", "No. One payment of $29 (₹2,499 in India). Your key never expires."],
+    ["Can I use it on two computers?", "Yes, each key works on two. Moving? Tell Claude \"Deactivate my Belladit license\" on the old one, or remove it in the customer portal."],
     ["Claude doesn't use Belladit", "Check it's switched on in Settings › Extensions, then start a new chat."],
     ["\"Belladit needs a license key\"", "Paste the key in the extension's settings, or tell Claude \"Activate Belladit with key BELLADIT-…\"."],
-    ["\"This license key is not valid for Belladit\"", "Copy the whole key again from the customer portal, including BELLADIT-."],
-    ["\"Already active on 2 computers\"", "Deactivate it on a computer you no longer use, or remove that computer in the customer portal."],
-    ["\"No such file\"", "Use the full path to the video (see Your first video)."],
+    ["\"This license key is not valid\"", "Copy the whole key again from the customer portal, including BELLADIT-."],
     ["Mac: \"ffmpeg can't be opened\"", "System Settings › Privacy & Security › Allow Anyway next to ffmpeg, then try again."],
     ["Windows: antivirus blocked ffmpeg.exe", "Allow it in Windows Security › Protection history, then try again."],
     ["The first edit is slow", "That's normal: the speech model (about 500 MB) downloads once."],
-    ["Music search finds nothing", "Music search needs internet. Try again or ask for a different mood."]
+    ["Where are updates and my key?", "Always in the customer portal. Sign in with the email you bought with."]
   ];
-  const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const bars = [["Belladit, once", 29, "$29", true], ["Typical $10/month editor", 120, "$120"], ["Typical $20/month editor", 240, "$240"], ["Typical $30/month editor", 360, "$360"]];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  document.getElementById("reels").innerHTML = reels.map(([f, t, s]) =>
+    `<figure class="reel" style="margin:0"><div class="phone"><video src="media/${f}.mp4" poster="media/${f}.jpg" muted loop playsinline preload="none" aria-label="${esc(t)}"></video></div><p>${esc(t)}<small>${esc(s)}</small></p></figure>`).join("");
   document.getElementById("asks").innerHTML = asks.map(([a, b]) => `<tr><td>${esc(a)}</td><td>${b.split(" · ").map(x => "“" + esc(x) + "”").join("<br>")}</td></tr>`).join("");
   document.getElementById("faq").innerHTML = faq.map(([q, a]) => `<details><summary>${esc(q)}</summary><div>${esc(a)}</div></details>`).join("");
+  document.getElementById("bars").innerHTML = bars.map(([l, v, t, me]) => `<div class="bar"><div><b>${esc(l)}</b><span>${esc(t)}</span></div><i class="${me ? "me" : ""}" style="width:${(v / 360) * 100}%"></i></div>`).join("");
+  document.getElementById("wave").innerHTML = Array.from({length: 48}, (_, i) => {
+    const h = 20 + Math.round(70 * Math.abs(Math.sin(i * 1.7) * Math.cos(i * .43)));
+    const cut = (i > 9 && i < 15) || (i > 30 && i < 34);
+    return `<i class="${cut ? "cut" : ""}" style="height:${cut ? 100 : h}%"></i>`;
+  }).join("");
+  document.getElementById("looks").innerHTML = [["Original", "none"], ["Cine", "contrast(1.06) saturate(.85) hue-rotate(-6deg)"], ["Moody", "contrast(1.1) saturate(.7) brightness(.85) hue-rotate(8deg)"], ["Golden", "sepia(.35) saturate(1.2) brightness(1.03)"]]
+    .map(([n, f]) => `<span><div style="filter:${f}"></div>${n}</span>`).join("");
+
+  // Play reels only while they're on screen (and not at all for reduced motion).
+  const vids = document.querySelectorAll("video");
+  if (still) vids.forEach(v => { v.removeAttribute("autoplay"); v.pause(); });
+  else {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.preload = "auto"; e.target.play().catch(() => {}); } else e.target.pause();
+    }), { threshold: .25 });
+    vids.forEach(v => io.observe(v));
+  }
 
   const tabs = document.querySelectorAll(".tabs button");
   const show = os => {
@@ -327,8 +548,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
   if (/Windows/i.test(navigator.userAgent)) show("win");
 
   document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", async () => {
-    const text = btn.parentElement.textContent.replace(btn.textContent, "").trim();
-    try { await navigator.clipboard.writeText(text); btn.textContent = "Copied"; }
+    try { await navigator.clipboard.writeText(document.getElementById(btn.dataset.for).textContent); btn.textContent = "Copied"; }
     catch { btn.textContent = "Select and copy"; }
     setTimeout(() => (btn.textContent = "Copy"), 1800);
   }));

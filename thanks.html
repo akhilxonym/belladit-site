@@ -5,31 +5,35 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Thank you · Belladit</title>
 <meta name="robots" content="noindex">
-<link rel="icon" href="icon96.png">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="icon" href="icon96.png" sizes="96x96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@1,6..96,600&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b0b0d);--ink:light-dark(#0b0b0d,#f4f4f5);--mute:light-dark(#5d5d66,#a1a1aa);--soft:light-dark(#f5f5f7,#17171b);--red:#ff3b30}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(1000px 600px at 85% 0%,#5a3b25 0%,transparent 60%),linear-gradient(160deg,#3b281b,#20150f 60%);color:#f5ead9;font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:40px 18px}
-.box{max-width:640px;width:100%}
-.logo{display:flex;align-items:center;gap:10px;font:600 italic 26px "Bodoni Moda",Didot,Georgia,serif;color:#e9c27a;text-decoration:none}
-.logo img{width:38px;height:38px;border-radius:9px}
-h1{font:600 italic clamp(36px,6vw,52px)/1.08 "Bodoni Moda",Didot,Georgia,serif;color:#fff;margin:28px 0 10px}
-p{color:#e2d2bc}
-ol{list-style:none;padding:0;margin:26px 0;display:grid;gap:14px;counter-reset:s}
-li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:14px;background:#ffffff10;border:1px solid #ffffff22;border-radius:14px;padding:16px}
-li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:#d4a24c;color:#20150f;font-weight:700;display:flex;align-items:center;justify-content:center}
-li b{color:#fff}
-a{color:#f0c879}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:#d4a24c;color:#20150f;font-weight:700;text-decoration:none;margin:6px 10px 6px 0}
-.btn.ghost{background:transparent;border:1.5px solid #f0c879;color:#f0c879}
-small{color:#bfae98}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,"Segoe UI",system-ui,sans-serif;display:flex;align-items:center;justify-content:center;padding:48px max(5vw,16px)}
+.box{max-width:680px;width:100%}
+.logo{display:flex;align-items:center;gap:10px;font:800 20px "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;color:inherit;text-decoration:none}
+.logo img{width:32px;height:32px}
+h1{font:800 clamp(38px,6vw,60px)/1.02 "Inter Tight",Inter,sans-serif;letter-spacing:-.04em;margin:36px 0 12px}
+p{color:var(--mute);margin:0}
+ol{list-style:none;padding:0;margin:30px 0;display:grid;gap:12px;counter-reset:s}
+li{counter-increment:s;display:grid;grid-template-columns:40px 1fr;gap:16px;background:var(--soft);border-radius:20px;padding:20px}
+li::before{content:counter(s);width:40px;height:40px;border-radius:12px;background:var(--ink);color:var(--bg);font:700 17px "Inter Tight",sans-serif;display:grid;place-items:center}
+li div{color:var(--mute)}
+li b{color:var(--ink)}
+a{color:#e0281d}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;margin:6px 10px 6px 0}
+.btn.ghost{background:transparent;border:1.5px solid color-mix(in srgb,var(--ink) 20%,transparent);color:var(--ink)}
+small{color:var(--mute)}
 </style>
 <script src="pixel.js"></script>
 </head>
 <body data-page="thanks">
 <div class="box">
-  <a class="logo" href="./"><img src="icon96.png" alt="">Belladit</a>
+  <a class="logo" href="./"><img src="logo.svg" alt="">Belladit</a>
   <h1>Thank you. Belladit is yours, for life.</h1>
   <p>Your payment went through. Here's how to start:</p>
   <ol>
