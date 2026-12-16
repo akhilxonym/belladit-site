@@ -1,8 +1,14 @@
 // Meta Pixel for Belladit: measures ad results (page views, checkout starts, purchases).
 // Set PIXEL_ID to the ID from Meta Events Manager; while it is empty nothing loads.
 (function () {
+  // India is decided on the device from its time zone (?region=in or ?region=intl overrides it for testing).
+  var tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var forced = (location.search.match(/[?&]region=(in|intl)\b/) || [])[1];
+  window.BELLADIT_IN = forced ? forced === "in" : /^Asia\/(Kolkata|Calcutta)$/.test(tz);
+
   var PIXEL_ID = "4282845905182531";
-  var PRICE = { value: 29, currency: "USD" };
+  var PRICE = window.BELLADIT_IN ? { value: 2499, currency: "INR" } : { value: 29, currency: "USD" };
   window.belladitTrack = function () {};
   if (!PIXEL_ID) return;
 

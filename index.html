@@ -59,6 +59,10 @@ p{margin:0}
 .pill i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 4px color-mix(in srgb,var(--red) 22%,transparent)}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 .fine{font-size:14px;color:var(--mute);margin-top:16px}
+.later{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--soft);font-size:15px;line-height:1.5;text-align:left}
+.later-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.later .tip{margin-top:12px;font-size:13px;color:var(--mute)}
 .stage{position:relative;height:clamp(460px,52vw,640px)}
 .phone{position:absolute;width:clamp(170px,17vw,236px);aspect-ratio:9/19.2;border-radius:clamp(26px,2.6vw,36px);background:#0b0b0d;padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08) inset}
 .phone video,.phone img{width:100%;height:100%;object-fit:cover;border-radius:clamp(20px,2.1vw,29px);background:#111}
@@ -236,10 +240,11 @@ footer p{max-width:620px}
       <h1>Belladit turns Claude into your video editor.</h1>
       <p class="lede">Claude can't edit video on its own. Add Belladit and it can: just ask for a Reel. Belladit picks your best shots, cuts the pauses, adds captions, music and a cinematic look on your own computer, and hands back an MP4 ready to post.</p>
       <div class="cta">
-        <a class="btn red" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy once · $29</a>
+        <a class="btn red" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw" data-in="Buy once · ₹2,499">Buy once · $29</a>
         <a class="btn line" href="#showcase">See what it makes</a>
       </div>
-      <p class="fine">Lifetime license · Mac and Windows · ₹2,499 in India</p>
+      <p class="fine" data-in="Lifetime license · Mac and Windows · Pay by UPI or card">Lifetime license · Mac and Windows · ₹2,499 in India</p>
+      <div class="later-slot"></div>
     </div>
     <div class="stage" aria-label="Reels made with Belladit">
       <div class="phone p1"><video src="media/hyperlapse.mp4" poster="media/hyperlapse.jpg" muted loop playsinline autoplay preload="metadata"></video></div>
@@ -372,7 +377,7 @@ footer p{max-width:620px}
   <div class="wrap price">
     <div class="card main">
       <h3>Belladit lifetime</h3>
-      <div class="amt"><b>$29</b><span>one payment · ₹2,499 in India</span></div>
+      <div class="amt" data-in="<b>₹2,499</b><span>one payment · UPI or card</span>"><b>$29</b><span>one payment · ₹2,499 in India</span></div>
       <ul>
         <li>Every feature, with updates in the customer portal</li>
         <li>License for 2 computers</li>
@@ -382,11 +387,12 @@ footer p{max-width:620px}
       </ul>
       <a class="btn red" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy Belladit</a>
       <p class="fine" style="margin:0">Needs the Claude desktop app and your own Claude plan.</p>
+      <div class="later-slot"></div>
     </div>
     <div class="card vs">
       <h3>What a year of editing costs</h3>
       <div class="bars" id="bars"></div>
-      <p>Monthly prices are typical published plans for AI video editors, about $10 to $30 a month.</p>
+      <p data-in="Monthly prices are typical published plans for AI video editors, about $10 to $30 (₹850 to ₹2,550) a month.">Monthly prices are typical published plans for AI video editors, about $10 to $30 a month.</p>
     </div>
   </div>
 </section>
@@ -464,7 +470,7 @@ footer p{max-width:620px}
 <section class="band final">
   <div class="wrap">
     <h2>Your next Reel is one sentence away.</h2>
-    <p class="lede">$29 once, yours for life. Mac and Windows, two computers.</p>
+    <p class="lede" data-in="₹2,499 once, yours for life. Mac and Windows, two computers.">$29 once, yours for life. Mac and Windows, two computers.</p>
     <div class="cta"><a class="btn white" href="https://buy.polar.sh/polar_cl_mdkQVk9t6ZvjYmtvXQyA1a6pQRM1lTOMQll7X2ibSGw">Buy Belladit</a></div>
   </div>
 </section>
@@ -479,6 +485,36 @@ footer p{max-width:620px}
 
 <script>
 {
+  // Visitors in India see rupee prices. Decided on the device from its time zone: nothing is sent anywhere.
+  const IN = window.BELLADIT_IN;
+  if (IN) document.querySelectorAll("[data-in]").forEach(el => { el.innerHTML = el.dataset.in; });
+
+  // On a phone: Belladit runs on a computer, so offer to send the link there.
+  const PHONE = matchMedia("(max-width: 860px) and (pointer: coarse)").matches || /[?&]phone=1/.test(location.search);
+  if (PHONE) {
+    const url = location.origin + location.pathname;
+    const msg = "Belladit: turns Claude into my video editor. Buy and install on my computer: " + url;
+    const later = `<div class="later">
+      <p><b>On your phone?</b> Belladit runs on your Mac or Windows computer. Send yourself the link and open it there.</p>
+      <div class="later-btns">
+        <a class="chip" data-send="whatsapp" href="https://wa.me/?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">WhatsApp it to me</a>
+        <a class="chip" data-send="email" href="mailto:?subject=${encodeURIComponent("Belladit: open on my computer")}&body=${encodeURIComponent(msg)}">Email it to me</a>
+        <button class="chip" type="button" data-send="copy">Copy link</button>
+      </div>
+      ${IN ? '<p class="tip">Buying on this phone? Use a card with international online payments on. UPI shows a QR code, so it is easiest from your computer.</p>' : ''}
+    </div>`;
+    document.querySelectorAll(".later-slot").forEach(el => { el.innerHTML = later; });
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-send]");
+      if (!b) return;
+      if (window.fbq) fbq("trackCustom", "SendToComputer", { method: b.dataset.send });
+      if (b.dataset.send === "copy") {
+        e.preventDefault();
+        (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => { b.textContent = "Link copied"; }, () => { b.textContent = url; });
+      }
+    });
+  }
+
   const reels = [
     ["welcome", "Welcome to New York", "Movie-title opener"],
     ["panels", "N-E-W Y-O-R-K", "One clip in every letter"],
@@ -502,7 +538,8 @@ footer p{max-width:620px}
   const faq = [
     ["Do I need to know video editing?", "No. You describe what you want and Claude does the editing with Belladit. You can keep asking for changes."],
     ["What do I need to run it?", "The Claude desktop app with your own Claude plan, on macOS 13+ or Windows 10/11."],
-    ["Is this a subscription?", "No. One payment of $29 (₹2,499 in India). Your key never expires."],
+    ["Is this a subscription?", IN ? "No. One payment of ₹2,499, by UPI or card. Your key never expires." : "No. One payment of $29 (₹2,499 in India). Your key never expires."],
+    ["Can I buy on my phone?", IN ? "Yes, with a card that has international online payments switched on (the seller is Polar, a US company, but you pay in rupees). UPI shows a QR code to scan, so it is easiest from your computer. Belladit itself runs on your Mac or Windows computer." : "Yes. Belladit itself runs on your Mac or Windows computer, so you can buy now and install it there later."],
     ["Can I use it on two computers?", "Yes, each key works on two. Moving? Tell Claude \"Deactivate my Belladit license\" on the old one, or remove it in the customer portal."],
     ["Claude doesn't use Belladit", "Check it's switched on in Settings › Extensions, then start a new chat."],
     ["\"Belladit needs a license key\"", "Paste the key in the extension's settings, or tell Claude \"Activate Belladit with key BELLADIT-…\"."],
@@ -512,7 +549,9 @@ footer p{max-width:620px}
     ["The first edit is slow", "That's normal: the speech model (about 500 MB) downloads once."],
     ["Where are updates and my key?", "Always in the customer portal. Sign in with the email you bought with."]
   ];
-  const bars = [["Belladit, once", 29, "$29", true], ["Typical $10/month editor", 120, "$120"], ["Typical $20/month editor", 240, "$240"], ["Typical $30/month editor", 360, "$360"]];
+  const bars = IN
+    ? [["Belladit, once", 29, "₹2,499", true], ["Typical ₹850/month editor", 120, "₹10,200"], ["Typical ₹1,700/month editor", 240, "₹20,400"], ["Typical ₹2,550/month editor", 360, "₹30,600"]]
+    : [["Belladit, once", 29, "$29", true], ["Typical $10/month editor", 120, "$120"], ["Typical $20/month editor", 240, "$240"], ["Typical $30/month editor", 360, "$360"]];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
