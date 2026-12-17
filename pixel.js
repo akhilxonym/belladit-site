@@ -1,6 +1,13 @@
 // Meta Pixel for Belladit: measures ad results (page views, checkout starts, purchases).
 // Set PIXEL_ID to the ID from Meta Events Manager; while it is empty nothing loads.
 (function () {
+  // Forward old homepage links before counting the visit. Keep existing Polar returns intact.
+  if (location.hostname === "akhilxonym.github.io" &&
+      (location.pathname === "/belladit-site/" || location.pathname === "/belladit-site/index.html")) {
+    location.replace("https://belladit.com/" + location.search + location.hash);
+    return;
+  }
+
   // India is decided on the device from its time zone (?region=in or ?region=intl overrides it for testing).
   var tz = "";
   try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
