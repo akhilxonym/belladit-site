@@ -62,6 +62,7 @@ p{margin:0}
 .later{margin-top:20px;padding:16px 18px;border:1px solid var(--line);border-radius:18px;background:var(--soft);font-size:15px;line-height:1.5;text-align:left}
 .later-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .chip{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:600 14px/1 Inter,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.setup{margin-top:14px;font-size:15px;line-height:1.5;padding-left:28px;position:relative;max-width:520px}.setup::before{content:"";position:absolute;left:0;top:2px;width:18px;height:18px;border-radius:50%;background:var(--red) url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Cpath d=%27M6 12.5l4 4 8-9%27 fill=%27none%27 stroke=%27white%27 stroke-width=%273%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27/%3E%3C/svg%3E") center/12px no-repeat}.setup a{color:var(--redi);font-weight:600;text-decoration:none;white-space:nowrap}
 .later .tip{margin-top:12px;font-size:13px;color:var(--mute)}
 .stage{position:relative;height:clamp(460px,52vw,640px)}
 .phone{position:absolute;width:clamp(170px,17vw,236px);aspect-ratio:9/19.2;border-radius:clamp(26px,2.6vw,36px);background:#0b0b0d;padding:7px;box-shadow:0 30px 60px -20px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.08) inset}
@@ -244,6 +245,7 @@ footer p{max-width:620px}
         <a class="btn line" href="#showcase">See what it makes</a>
       </div>
       <p class="fine" data-in="Lifetime license · Mac and Windows · Pay by UPI or card">Lifetime license · Mac and Windows · ₹2,499 in India</p>
+      <p class="setup"><b>Free setup help.</b> New to Claude? Email <a href="mailto:akhilnigam96@gmail.com?subject=Belladit%20setup%20help">akhilnigam96@gmail.com</a> and we'll get it working with you.</p>
       <div class="later-slot"></div>
     </div>
     <div class="stage" aria-label="Reels made with Belladit">
@@ -379,6 +381,7 @@ footer p{max-width:620px}
       <h3>Belladit lifetime</h3>
       <div class="amt" data-in="<b>₹2,499</b><span>one payment · UPI or card</span>"><b>$29</b><span>one payment · ₹2,499 in India</span></div>
       <ul>
+        <li><span><b>Free setup help</b> by email, even if you're new to Claude</span></li>
         <li>Every feature, with updates in the customer portal</li>
         <li>License for 2 computers</li>
         <li>Mac (Apple Silicon and Intel) and Windows</li>
@@ -400,7 +403,7 @@ footer p{max-width:620px}
 <section class="band" id="install" style="background:var(--soft)">
   <div class="wrap">
     <h2>Install in five minutes.</h2>
-    <p class="lede">After you buy, the confirmation page shows your license key (it starts with <span class="mono">BELLADIT-</span>) and the downloads. Polar also emails you a link back to them.</p>
+    <p class="lede">After you buy, the confirmation page shows your license key (it starts with <span class="mono">BELLADIT-</span>) and the downloads. Polar also emails you a link back to them. Stuck at any step? Email <a href="mailto:akhilnigam96@gmail.com?subject=Belladit%20setup%20help">akhilnigam96@gmail.com</a>: setup help is free.</p>
     <div class="tabs" role="tablist"><button data-os="mac" aria-selected="true">Mac</button><button data-os="win" aria-selected="false">Windows</button></div>
     <ol class="os on" data-os="mac">
       <li><b>Open the Claude app</b><span>Make sure it's up to date: Claude menu › Check for Updates.</span></li>
@@ -461,7 +464,7 @@ footer p{max-width:620px}
     <div>
       <h2>Questions.</h2>
       <p class="lede">Something not working? First ask Claude <i>"Run belladit_status"</i>. It shows the version, your license and whether the video engine works.</p>
-      <p class="fine">Still stuck? Reply to your purchase receipt email with what <i>belladit_status</i> said and what you asked Claude. Please don't send your license key.</p>
+      <p class="fine">Still stuck, or new to Claude? Email <a href="mailto:akhilnigam96@gmail.com?subject=Belladit%20setup%20help">akhilnigam96@gmail.com</a> for free setup help. Tell us what <i>belladit_status</i> said and what you asked Claude. Please don't send your license key.</p>
     </div>
     <div id="faq"></div>
   </div>
@@ -478,7 +481,7 @@ footer p{max-width:620px}
 
 <footer class="band">
   <div class="wrap">
-    <span>© 2026 Belladit · <a href="https://polar.sh/belladit/portal">Customer portal</a> · <a href="privacy.html">Privacy</a></span>
+    <span>© 2026 Belladit · <a href="https://polar.sh/belladit/portal">Customer portal</a> · <a href="mailto:akhilnigam96@gmail.com?subject=Belladit%20setup%20help">Setup help</a> · <a href="privacy.html">Privacy</a></span>
     <p>Belladit runs on your computer and goes online only to check your license, download its speech model once and find music. It works with Claude but is not made, endorsed or sponsored by Anthropic.</p>
   </div>
 </footer>
@@ -537,6 +540,7 @@ footer p{max-width:620px}
   ];
   const faq = [
     ["Do I need to know video editing?", "No. You describe what you want and Claude does the editing with Belladit. You can keep asking for changes."],
+    ["I've never used Claude. Will I manage?", "Yes. Setup help is free: email akhilnigam96@gmail.com and we'll walk you through installing Claude and Belladit, step by step, until your first Reel is made."],
     ["What do I need to run it?", "The Claude desktop app with your own Claude plan, on macOS 13+ or Windows 10/11."],
     ["Is this a subscription?", IN ? "No. One payment of ₹2,499, by UPI or card. Your key never expires." : "No. One payment of $29 (₹2,499 in India). Your key never expires."],
     ["Can I buy on my phone?", IN ? "Yes, with a card that has international online payments switched on (the seller is Polar, a US company, but you pay in rupees). UPI shows a QR code to scan, so it is easiest from your computer. Belladit itself runs on your Mac or Windows computer." : "Yes. Belladit itself runs on your Mac or Windows computer, so you can buy now and install it there later."],
