@@ -1,0 +1,55 @@
+name: Deploy belladit.com
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: belladit-production
+  cancel-in-progress: false
+jobs:
+  pages:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Check and stage the public website
+        run: |
+          node --check site.js
+          node --check pixel.js
+          node .github/scripts/stage.mjs
+          cd public && zip -qr ../belladit-site.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: belladit-site
+          path: belladit-site.zip
+      - name: Deploy to the production branch of the existing Cloudflare project
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          set -euo pipefail
+          if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
+            echo "::warning::Website staged only. Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (Pages Edit) in Actions secrets."
+            echo '### Staged only. Cloudflare credentials are missing.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          project="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/belladit"
+          branch=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$project" | jq -er '.result.production_branch | select(length>0)')
+          npx --yes wrangler@4.175.0 pages deploy public --project-name=belladit --branch="$branch" --commit-hash="$GITHUB_SHA"
+          for i in {1..12}; do
+            current=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$project" | jq -r '.result.canonical_deployment.deployment_trigger.metadata.commit_hash')
+            if [[ "$current" == "$GITHUB_SHA" ]] && curl -fsSL "https://belladit.com/?rev=$GITHUB_SHA" | grep 'id="activation"' > /dev/null; then
+              echo '### Deployed and verified on belladit.com' >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1

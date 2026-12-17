@@ -299,11 +299,12 @@
     $('#os-needs').textContent = 'Sign in on ' + (windows ? '64-bit Windows 10 or 11' : 'macOS 13 or later') +
       '. Allow about 2 GB for setup, plus space for your footage and exports.';
     $('#os-file').textContent = windows ? 'Choose the file ending in win32-x64.mcpb in your customer portal.' :
-      'Choose darwin-arm64 for Apple Silicon or darwin-x64 for Intel. Check Apple menu → About This Mac if unsure.';
+      'Open the Apple menu → About This Mac. For an Apple M-series chip, choose darwin-arm64.mcpb. For an Intel processor, choose darwin-x64.mcpb.';
     $('#sample').textContent = 'Use BellaDit to edit ' + (windows ? 'C:\\Users\\you\\Videos\\my-clip.mp4' :
       '~/Movies/my-clip.mp4') + ' into a Reel. Trim pauses and show me a preview.';
   }
   all('[data-os]').forEach(btn => btn.addEventListener('click', () => switchOS(btn.dataset.os)));
   if (/Windows/.test(navigator.userAgent)) switchOS('win');
-  $('[data-copy]').addEventListener('click', e => copy(e.currentTarget, $('#sample').textContent));
+  all('[data-copy]').forEach(btn => btn.addEventListener('click', () =>
+    copy(btn, document.getElementById(btn.dataset.copy).textContent)));
 })();
