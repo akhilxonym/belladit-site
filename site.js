@@ -7,7 +7,7 @@
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
   const india = window.BELLADIT_IN;
   all('[data-price]').forEach(el => el.textContent = india ? '₹2,499' : '$29');
-  $('#payments').textContent = india ? '· UPI or card' : '· ₹2,499 in India';
+  $('#payments').textContent = india ? '· UPI or card' : '';
 
   const menu = $('.menu'), nav = $('#navigation');
   function toggle(open) {
