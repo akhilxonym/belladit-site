@@ -266,6 +266,13 @@ dialog[open]{display:grid;grid-template-columns:45% 55%;align-items:center}
 .price small{font:400 16px/1.3 Inter,Arial,sans-serif;color:#e2e0dd;letter-spacing:-.012em}
 .order p{font-size:15px;margin-top:14px;line-height:1.55}
 .order .button{font-size:18px;min-height:58px;gap:14px;padding-inline:16px}
+#checkout[aria-disabled="true"]{cursor:progress;gap:9px;padding-inline:8px;white-space:normal;text-align:center}
+#checkout[aria-disabled="true"] .icon{display:none}
+#checkout[aria-disabled="true"]::after{content:"";flex:none;width:.84em;height:.84em;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:checkout-spin .8s linear infinite}
+@keyframes checkout-spin{to{transform:rotate(1turn)}}
+@media(max-width:339px),(min-width:761px) and (max-width:800px){
+ #checkout[aria-disabled="true"]{font-size:15px;gap:6px}
+}
 .order .availability{border-left:2px solid var(--coral);padding-left:14px;font-size:14px;margin:22px 0 25px;color:#cecbca}
 .availability strong,.availability a{color:var(--white)}
 .order .receipt{font-size:14px;text-align:center;margin:18px auto 0;max-width:40ch;color:#bbb9bf;text-wrap:balance}

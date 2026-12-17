@@ -9,6 +9,50 @@
   all('[data-price]').forEach(el => el.textContent = india ? '₹2,499' : '$29');
   $('#payments').textContent = india ? '· UPI or card' : '';
 
+  const checkout = $('#checkout');
+  const checkoutLabel = checkout.querySelector('span');
+  const idleLabel = checkoutLabel.textContent;
+  let checkoutTimer;
+
+  // Renew idle connections after a long visit. Never request a checkout session speculatively.
+  let lastHint = performance.now();
+  function warmCheckout() {
+    const now = performance.now();
+    if (now - lastHint < 10000) return;
+    lastHint = now;
+    all('link[data-checkout]').forEach(link => link.replaceWith(link.cloneNode()));
+  }
+  all('a[href="#pricing"]').forEach(link => link.addEventListener('click', warmCheckout));
+  checkout.addEventListener('pointerenter', warmCheckout);
+  checkout.addEventListener('focus', warmCheckout);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) warmCheckout();
+    }, {rootMargin:'400px'}).observe(checkout);
+  }
+
+  function resetCheckout() {
+    if (!checkoutTimer) return;
+    clearTimeout(checkoutTimer);
+    checkoutTimer = null;
+    checkout.removeAttribute('aria-disabled');
+    checkoutLabel.textContent = idleLabel;
+  }
+  checkout.addEventListener('click', e => {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    if (checkoutTimer) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      return;
+    }
+    // Keep native navigation immediate. Only unlock the link if the visitor stays here.
+    checkout.setAttribute('aria-disabled', 'true');
+    checkoutLabel.textContent = 'Opening secure checkout…';
+    checkoutTimer = setTimeout(resetCheckout, 12000);
+  }, {capture:true});
+  window.addEventListener('pageshow', e => { if (e.persisted) resetCheckout(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) resetCheckout(); });
+
   const menu = $('.menu'), nav = $('#navigation');
   function toggle(open) {
     menu.setAttribute('aria-expanded', String(open));
