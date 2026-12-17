@@ -26,18 +26,6 @@
     }
   });
 
-  // Frame the two side covers with stills from the original, muted examples.
-  for (const video of all('[data-frame]')) {
-    if (!video.canPlayType('video/mp4') || navigator.connection?.saveData) continue;
-    video.addEventListener('canplaythrough', () => video.currentTime = Number(video.dataset.at), { once:true });
-    video.addEventListener('seeked', () => { if (Math.abs(video.currentTime - Number(video.dataset.at)) < 0.1) video.classList.add('ready'); }, { once:true });
-    video.preload = 'auto';
-    fetch('media/' + video.dataset.frame + '.mp4')
-      .then(res => { if (!res.ok) throw Error('Cover unavailable'); return res.blob(); })
-      .then(blob => { video.src = URL.createObjectURL(blob); })
-      .catch(() => { /* Keep the original static poster. */ });
-  }
-
   const reels = all('.reel'), rail = $('#reels'), player = $('#player'), film = $('#film');
   const prev = $('#prev'), next = $('#next');
   function checkEdges() {
@@ -55,28 +43,15 @@
   window.addEventListener('resize', checkEdges);
   checkEdges();
 
-  // The same eight files power the showreel, visible gallery tiles and full player.
-  const hero = $('#showreel'), heroCard = hero.closest('.cover'), cursor = $('.strip b');
-  const tiles = all('.poster video'), previews = [hero, ...tiles];
+  // Each visible phone loops its own edit. Only visitors move the gallery.
+  const previews = all('.phone video');
   const motionButtons = all('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const visible = new Set();
-  let enabled = !reduced.matches && !navigator.connection?.saveData;
-  let featured = 0, pageTimer = 0, touching = false;
+  let enabled;
 
   function canPreview(video) {
     return enabled && !document.hidden && !player.open && visible.has(video);
-  }
-  function schedulePage() {
-    clearTimeout(pageTimer);
-    if (touching || rail.matches(':focus-within') || !tiles.some(v => canPreview(v) && !v.paused)) return;
-    // Give each group time to finish the longest edit before exposing the next group.
-    pageTimer = setTimeout(() => {
-      const step = reels[1].offsetLeft - reels[0].offsetLeft;
-      const count = Math.max(1, Math.round(rail.clientWidth / step));
-      const left = next.disabled ? 0 : rail.scrollLeft + count * step;
-      rail.scrollTo({left, behavior:reduced.matches ? 'instant' : 'smooth'});
-    }, 7600);
   }
   function playPreview(video) {
     if (!canPreview(video)) {
@@ -86,17 +61,15 @@
     if (!video.paused) return;
     video.muted = true;
     if (!video.hasAttribute('src')) {
-      const key = video === hero ? heroCard.dataset.demo : video.closest('.reel').dataset.key;
-      video.src = 'media/' + key + '.mp4';
+      const {demo, key} = video.closest('button').dataset;
+      video.src = 'media/' + (demo || key) + '.mp4';
     }
     video.play().catch(error => {
-      // A browser in low-power mode may require a tap even for a muted video.
       if (error.name === 'NotAllowedError' && canPreview(video)) setMotion(false);
     });
   }
   function sync() {
     previews.forEach(playPreview);
-    schedulePage();
   }
   function setMotion(value) {
     enabled = value;
@@ -107,63 +80,23 @@
     });
     sync();
   }
-  function advanceHero() {
-    featured = (featured + 1) % reels.length;
-    const reel = reels[featured];
-    heroCard.dataset.demo = reel.dataset.key;
-    heroCard.setAttribute('aria-label', reel.getAttribute('aria-label'));
-    heroCard.querySelector('img').src = 'media/' + reel.dataset.key + '.jpg';
-    hero.classList.remove('ready');
-    hero.removeAttribute('src');
-    hero.load();
-    playPreview(hero);
-  }
-  hero.addEventListener('ended', advanceHero);
-  for (const video of previews) {
-    const main = video === hero;
-    const progress = main ? cursor : video.parentElement.querySelector('.progress');
-    video.addEventListener('playing', () => {
-      // A loop can fire 'playing' again. Only a tile's first frame starts a new timer.
-      if (!main && !video.classList.contains('ready')) schedulePage();
-      video.classList.add('ready');
-    });
-    video.addEventListener('timeupdate', () => {
-      if (!video.duration) return;
-      const fraction = video.currentTime / video.duration;
-      progress.classList.toggle('reset', fraction < .06);
-      if (main) progress.style.setProperty('--position', (featured + fraction) * 100 / reels.length + '%');
-      else progress.style.setProperty('--played', fraction);
-    });
-  }
   const watcher = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      const video = entry.target;
-      if (entry.isIntersecting && entry.intersectionRatio >= .35) visible.add(video);
-      else visible.delete(video);
-      playPreview(video);
+      if (entry.isIntersecting && entry.intersectionRatio >= .25) visible.add(entry.target);
+      else visible.delete(entry.target);
+      playPreview(entry.target);
     }
-    schedulePage();
-  }, {threshold:[0, .35]});
+  }, {threshold:[0, .25]});
   previews.forEach(video => watcher.observe(video));
   motionButtons.forEach(button => button.addEventListener('click', () => setMotion(!enabled)));
-  reduced.addEventListener('change', () => setMotion(!reduced.matches && !navigator.connection?.saveData));
-  rail.addEventListener('pointerdown', () => { touching = true; clearTimeout(pageTimer); });
-  for (const event of ['pointerup', 'pointercancel']) {
-    window.addEventListener(event, () => {
-      if (touching) { touching = false; schedulePage(); }
-    });
+  function motionPreference() {
+    setMotion(!reduced.matches && !navigator.connection?.saveData);
   }
-  rail.addEventListener('scroll', schedulePage, {passive:true});
-  rail.addEventListener('focusin', schedulePage);
-  rail.addEventListener('focusout', () => requestAnimationFrame(schedulePage));
+  reduced.addEventListener('change', motionPreference);
   document.addEventListener('visibilitychange', sync);
-  window.addEventListener('pagehide', () => {
-    clearTimeout(pageTimer);
-    previews.forEach(video => video.pause());
-  });
+  window.addEventListener('pagehide', () => previews.forEach(video => video.pause()));
   window.addEventListener('pageshow', sync);
-  setMotion(enabled);
-
+  motionPreference();
 
   const matches = {
     chicago:'handwritten-place', panels:'letter-panels', hyperlapse:'hyperlapse', tiny:'tiny-title',
@@ -192,7 +125,7 @@
   reels.forEach((el, i) => el.addEventListener('click', () => show(i)));
   all('[data-demo]').forEach(el => el.addEventListener('click', () =>
     show(reels.findIndex(r => r.dataset.key === el.dataset.demo))));
-  all('#watch,.timeline').forEach(el => el.addEventListener('click', () => show(0)));
+  $('#watch').addEventListener('click', () => show(0));
   $('#more').addEventListener('click', () => show((current + 1) % reels.length));
   film.addEventListener('ended', () => {
     if (player.open) show((current + 1) % reels.length);
