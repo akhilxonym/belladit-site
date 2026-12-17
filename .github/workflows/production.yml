@@ -37,9 +37,9 @@ jobs:
         run: |
           set -euo pipefail
           if [[ -z "$CLOUDFLARE_API_TOKEN" || -z "$CLOUDFLARE_ACCOUNT_ID" ]]; then
-            echo "::warning::Website staged only. Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (Pages Edit) in Actions secrets."
+            echo "::error::Website staged only. Set CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN (Pages Edit) in Actions secrets."
             echo '### Staged only. Cloudflare credentials are missing.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
+            exit 1
           fi
           project="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/belladit"
           branch=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$project" | jq -er '.result.production_branch | select(length>0)')
