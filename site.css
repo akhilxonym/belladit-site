@@ -404,7 +404,7 @@ body[data-page=home] :is(section,[id=features],[id=faq],[id=using]){scroll-margi
 #clock{color:#fff}
 .filename{margin-left:auto;font-size:10px}
 .filename span{color:#ff8668}
-.scrubber{--progress:60%;margin:3px var(--pad) 0;position:relative;isolation:isolate}
+.scrubber{--progress:0%;margin:3px var(--pad) 0;position:relative;isolation:isolate}
 .scrubber input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .scrubber:focus-within{outline:2px solid var(--coral);outline-offset:4px}
 .filmstripe{background:#25262a url(media/titles/cuts.jpg) center/100% 100% no-repeat;height:clamp(30px,3vw,48px);border-radius:5px;position:relative}

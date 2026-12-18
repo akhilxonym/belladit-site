@@ -75,7 +75,14 @@
   const desk = $('.desk'), monitor = $('.monitor'), expand = $('#expand-demo');
   const room = $('#screening'), canvas = $('#canvas'), play = $('#play-cut');
   const sampleStatus = $('#sample-status');
-  let frame;
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const styles = all('[data-look]');
+  const nextTitle = new Image();
+  const autoplayAllowed = () => !reduced.matches && !navigator.connection?.saveData;
+  let frame, styleIndex = 0, inView = false;
+  // A visitor pause or seek should survive scrolling, hiding the tab and viewing Reels.
+  let wantsPlayback = autoplayAllowed();
+  sample.muted = true;
 
   function draw() {
     const time = sample.currentTime;
@@ -98,42 +105,66 @@
     play.innerHTML = icon(active ? 'pause' : 'play');
     if (active) tick();
   }
-  function toggleSample() {
-    if (!sample.paused) return sample.pause();
-    if (sample.ended || sample.currentTime >= 5.99) sample.currentTime = 0;
-    sample.play().catch(e => {
-      if (e.name !== 'AbortError') sampleStatus.textContent = 'Playback unavailable. Try opening a Reel below.';
+  function syncSample() {
+    if (!wantsPlayback || document.hidden || player.open || (!inView && !room.open)) {
+      sample.pause();
+      return;
+    }
+    if (!sample.paused) return;
+    sample.play().catch(error => {
+      if (error.name === 'AbortError') return;
+      if (error.name !== 'NotAllowedError') {
+        sampleStatus.textContent = 'Playback unavailable. Try opening a Reel below.';
+      }
+      reflectPlayback();
     });
   }
+  function toggleSample() {
+    wantsPlayback = sample.paused;
+    if (wantsPlayback && sample.ended) sample.currentTime = 0;
+    syncSample();
+  }
+  function selectStyle(index) {
+    styleIndex = index;
+    const selected = styles[index];
+    const label = selected.textContent;
+    styles.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
+    layer.src = 'media/titles/' + selected.dataset.look + '.png';
+    layer.alt = 'New York in the ' + label + ' style';
+    $('#track-look').textContent = label;
+    // Fetch the following layer during playback so the title changes with the cut.
+    const next = styles[(index + 1) % styles.length];
+    nextTitle.src = 'media/titles/' + next.dataset.look + '.png';
+  }
+  selectStyle(0);
+  styles.forEach((btn, index) => btn.addEventListener('click', () => {
+    if (index === styleIndex) return;
+    selectStyle(index);
+    if (!sample.paused) sample.currentTime = 0;
+  }));
   canvas.addEventListener('click', toggleSample);
   play.addEventListener('click', toggleSample);
   sample.addEventListener('play', reflectPlayback);
   sample.addEventListener('pause', reflectPlayback);
-  sample.addEventListener('ended', reflectPlayback);
+  // Let the media clock drive the rotation, including on slower connections.
+  sample.addEventListener('ended', () => {
+    if (!wantsPlayback || !sample.ended) return;
+    selectStyle((styleIndex + 1) % styles.length);
+    sample.currentTime = 0;
+    draw();
+    syncSample();
+  });
   sample.addEventListener('seeked', draw);
   sample.addEventListener('error', () => {
     sampleStatus.textContent = 'Sample unavailable. Try the Reel gallery below.';
   });
-  function ready() {
-    sample.currentTime = Number(seek.value);
-    draw();
-  }
-  if (sample.readyState >= 1) ready();
-  else sample.addEventListener('loadedmetadata', ready, {once:true});
   seek.addEventListener('input', () => {
+    wantsPlayback = false;
     sample.pause();
     sample.currentTime = Number(seek.value);
     draw();
   });
-  all('[data-look]').forEach(btn => btn.addEventListener('click', () => {
-    const label = btn.textContent;
-    all('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
-    layer.src = 'media/titles/' + btn.dataset.look + '.png';
-    layer.alt = 'New York in the ' + label + ' style';
-    $('#track-look').textContent = label;
-  }));
   function present(expanded) {
-    const resumeAfterDialog = !sample.paused;
     if (expanded) {
       room.append(monitor);
       room.showModal();
@@ -144,17 +175,20 @@
     expand.title = label;
     expand.setAttribute('aria-label', label);
     expand.innerHTML = icon(expanded ? 'close' : 'expand');
-    if (resumeAfterDialog) sample.play().catch(() => {});
     expand.focus({preventScroll:true});
     sync();
   }
   expand.addEventListener('click', () => room.open ? room.close() : present(true));
   room.addEventListener('click', e => { if (e.target === room) room.close(); });
   room.addEventListener('close', () => present(false));
-  document.addEventListener('visibilitychange', () => { if (document.hidden) sample.pause(); });
   new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting && !room.open) sample.pause();
-  }).observe(desk);
+    inView = entry.isIntersecting;
+    syncSample();
+  }).observe(canvas);
+  reduced.addEventListener('change', () => {
+    wantsPlayback = autoplayAllowed();
+    syncSample();
+  });
 
   // Real prompts for the three outputs supported by the shared footage index.
   const formats = {
@@ -194,7 +228,6 @@
   // Each visible preview loops its own edit. Only visitors move the gallery.
   const previews = all('.phone video');
   const motionButtons = all('.motion');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const visible = new Set();
   let enabled;
 
@@ -217,6 +250,7 @@
     });
   }
   function sync() {
+    syncSample();
     previews.forEach(playPreview);
   }
   function setMotion(value) {
@@ -238,11 +272,14 @@
   previews.forEach(video => watcher.observe(video));
   motionButtons.forEach(button => button.addEventListener('click', () => setMotion(!enabled)));
   function motionPreference() {
-    setMotion(!reduced.matches && !navigator.connection?.saveData);
+    setMotion(autoplayAllowed());
   }
   reduced.addEventListener('change', motionPreference);
   document.addEventListener('visibilitychange', sync);
-  window.addEventListener('pagehide', () => previews.forEach(video => video.pause()));
+  window.addEventListener('pagehide', () => {
+    sample.pause();
+    previews.forEach(video => video.pause());
+  });
   window.addEventListener('pageshow', sync);
   motionPreference();
 
@@ -252,7 +289,6 @@
   };
   let current = 0;
   function show(index) {
-    sample.pause();
     current = index;
     const el = reels[index];
     const src = 'media/' + el.dataset.key;
