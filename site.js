@@ -70,6 +70,110 @@
     }
   });
 
+  // Replay a public sample. Title layers are unmodified BellaDit renders.
+  const sample = $('#city'), layer = $('#type-layer'), seek = $('#seek');
+  const desk = $('.desk'), monitor = $('.monitor'), expand = $('#expand-demo');
+  const room = $('#screening'), canvas = $('#canvas'), play = $('#play-cut');
+  const sampleStatus = $('#sample-status');
+  let frame;
+
+  function draw() {
+    const time = sample.currentTime;
+    const decimal = Math.floor(time * 10);
+    seek.value = time;
+    seek.setAttribute('aria-valuetext', time.toFixed(1) + ' seconds of 6');
+    $('.scrubber').style.setProperty('--progress', (time / 6 * 100) + '%');
+    $('#clock').textContent = '00:0' + Math.floor(decimal / 10) + '.' + (decimal % 10);
+  }
+  function tick() {
+    draw();
+    if (!sample.paused && !sample.ended) frame = requestAnimationFrame(tick);
+  }
+  function reflectPlayback() {
+    cancelAnimationFrame(frame);
+    const active = !sample.paused && !sample.ended;
+    const label = (active ? 'Pause' : 'Play') + ' silent New York edit';
+    canvas.setAttribute('aria-label', (active ? 'Pause' : 'Play') + ' New York preview');
+    play.setAttribute('aria-label', label);
+    play.innerHTML = icon(active ? 'pause' : 'play');
+    if (active) tick();
+  }
+  function toggleSample() {
+    if (!sample.paused) return sample.pause();
+    if (sample.ended || sample.currentTime >= 5.99) sample.currentTime = 0;
+    sample.play().catch(e => {
+      if (e.name !== 'AbortError') sampleStatus.textContent = 'Playback unavailable. Try opening a Reel below.';
+    });
+  }
+  canvas.addEventListener('click', toggleSample);
+  play.addEventListener('click', toggleSample);
+  sample.addEventListener('play', reflectPlayback);
+  sample.addEventListener('pause', reflectPlayback);
+  sample.addEventListener('ended', reflectPlayback);
+  sample.addEventListener('seeked', draw);
+  sample.addEventListener('error', () => {
+    sampleStatus.textContent = 'Sample unavailable. Try the Reel gallery below.';
+  });
+  function ready() {
+    sample.currentTime = Number(seek.value);
+    draw();
+  }
+  if (sample.readyState >= 1) ready();
+  else sample.addEventListener('loadedmetadata', ready, {once:true});
+  seek.addEventListener('input', () => {
+    sample.pause();
+    sample.currentTime = Number(seek.value);
+    draw();
+  });
+  all('[data-look]').forEach(btn => btn.addEventListener('click', () => {
+    const label = btn.textContent;
+    all('[data-look]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    layer.src = 'media/titles/' + btn.dataset.look + '.png';
+    layer.alt = 'New York in the ' + label + ' style';
+    $('#track-look').textContent = label;
+  }));
+  function present(expanded) {
+    const resumeAfterDialog = !sample.paused;
+    if (expanded) {
+      room.append(monitor);
+      room.showModal();
+    } else {
+      desk.prepend(monitor);
+    }
+    const label = expanded ? 'Close expanded demo' : 'Expand demo';
+    expand.title = label;
+    expand.setAttribute('aria-label', label);
+    expand.innerHTML = icon(expanded ? 'close' : 'expand');
+    if (resumeAfterDialog) sample.play().catch(() => {});
+    expand.focus({preventScroll:true});
+    sync();
+  }
+  expand.addEventListener('click', () => room.open ? room.close() : present(true));
+  room.addEventListener('click', e => { if (e.target === room) room.close(); });
+  room.addEventListener('close', () => present(false));
+  document.addEventListener('visibilitychange', () => { if (document.hidden) sample.pause(); });
+  new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting && !room.open) sample.pause();
+  }).observe(desk);
+
+  // Real prompts for the three outputs supported by the shared footage index.
+  const formats = {
+    reels: [$('#route-name').textContent, $('#route-note').textContent, $('#route-prompt').textContent],
+    movie: ['A film that follows the whole trip.',
+      'Arrange scenes into chapters, keep key conversations together and use cutaways to connect them. Check the outline before building the movie.',
+      'Use BellaDit to plan a movie from my trip folder. Put the chapters in travel order, keep the camera sound and show me the outline before you cut.'],
+    series: ['Give each episode its own arc.',
+      'Group scenes by day or place. Review the openings and endings together, then check for repeated footage and gaps across episodes.',
+      'Use BellaDit to plan three episodes from my trip folder. Give each one a distinct opening and ending. Flag missing scenes or repeated shots.']
+  };
+  all('[data-output]').forEach(btn => btn.addEventListener('click', () => {
+    all('[data-output]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
+    const [name, note, prompt] = formats[btn.dataset.output];
+    $('#route-name').textContent = name;
+    $('#route-note').textContent = note;
+    $('#route-prompt').textContent = prompt;
+  }));
+
   const reels = all('.reel'), rail = $('#reels'), player = $('#player'), film = $('#film');
   const prev = $('#prev'), next = $('#next');
   function checkEdges() {
@@ -87,7 +191,7 @@
   window.addEventListener('resize', checkEdges);
   checkEdges();
 
-  // Each visible phone loops its own edit. Only visitors move the gallery.
+  // Each visible preview loops its own edit. Only visitors move the gallery.
   const previews = all('.phone video');
   const motionButtons = all('.motion');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -95,7 +199,7 @@
   let enabled;
 
   function canPreview(video) {
-    return enabled && !document.hidden && !player.open && visible.has(video);
+    return enabled && !document.hidden && !player.open && !room.open && visible.has(video);
   }
   function playPreview(video) {
     if (!canPreview(video)) {
@@ -148,6 +252,7 @@
   };
   let current = 0;
   function show(index) {
+    sample.pause();
     current = index;
     const el = reels[index];
     const src = 'media/' + el.dataset.key;
@@ -301,7 +406,7 @@
     $('#os-file').textContent = windows ? 'Choose the file ending in win32-x64.mcpb in your customer portal.' :
       'Open the Apple menu → About This Mac. For an Apple M-series chip, choose darwin-arm64.mcpb. For an Intel processor, choose darwin-x64.mcpb.';
     $('#sample').textContent = 'Use BellaDit to edit ' + (windows ? 'C:\\Users\\you\\Videos\\my-clip.mp4' :
-      '~/Movies/my-clip.mp4') + ' into a Reel. Trim pauses and show me a preview.';
+      '~/Movies/my-clip.mp4') + ' into a Reel. Trim pauses and open the edit in BellaDit Studio.';
   }
   all('[data-os]').forEach(btn => btn.addEventListener('click', () => switchOS(btn.dataset.os)));
   if (/Windows/.test(navigator.userAgent)) switchOS('win');

@@ -5,6 +5,12 @@ import {createHash} from 'node:crypto';
 const html = fs.readFileSync('index.html','utf8');
 const names = ['index.html','privacy.html','thanks.html','_redirects','site.css','site.js',
   'pixel.js','templates.json','mark.svg','logo.svg','icon96.png','apple-touch-icon.png'];
+// These title layers were rendered by the released Mac app using the public New York demo.
+for (const title of ['cinema','journal','impact','postcard','studio']) {
+  assert.ok(html.includes('data-look="'+title+'"'));
+  names.push('media/titles/'+title+'.png');
+}
+names.push('media/titles/cuts.jpg');
 // Publish only the approved video set. A replacement under the same
 // filename must also be explicitly reviewed in the deployment manifest.
 const videos = {
@@ -25,6 +31,16 @@ for (const [name, digest] of Object.entries(videos)) {
 for (const name of fs.readdirSync('fonts')) {
   assert.match(name, /^[\w.-]+(?:\.woff2?|-LICENSE\.txt)$/i);
   names.push('fonts/'+name);
+}
+// Verify that every linked example is playable and that the demo has one of each control.
+const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+assert.equal(ids.length, new Set(ids).size, 'Duplicate HTML id');
+for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(target), target);
+for (const id of ['city','seek','type-layer','screening','play-cut','checkout','activation']) {
+  assert.ok(ids.includes(id), id);
+}
+for (const [, key] of html.matchAll(/data-(?:key|demo)="([^"]+)"/g)) {
+  assert.ok(Object.hasOwn(videos, key+'.mp4'), key);
 }
 assert.equal((html.match(/data-demo=/g)||[]).length,3);
 assert.equal((html.match(/class="reel"/g)||[]).length,Object.keys(videos).length);
