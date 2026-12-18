@@ -159,6 +159,8 @@ dialog[open]{display:grid;grid-template-columns:45% 55%;align-items:center}
 }
 .order .availability{border-left:2px solid var(--coral);padding-left:14px;font-size:14px;margin:22px 0 25px;color:#cecbca}
 .availability strong,.availability a{color:var(--white)}
+.order .guarantee{font-size:14px;margin:18px 0 0;color:#cecbca;text-wrap:pretty}
+.guarantee strong,.guarantee a{color:var(--white)}
 .order .receipt{font-size:14px;text-align:center;margin:18px auto 0;max-width:40ch;color:#bbb9bf;text-wrap:balance}
 .compatibility{border:0;border-top:1px solid var(--line);margin-top:24px;max-width:415px}
 .compatibility summary{font:700 16px/1.35 var(--action);letter-spacing:-.01em;padding:16px 0 4px;gap:14px}

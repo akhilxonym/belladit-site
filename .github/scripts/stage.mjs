@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const html = fs.readFileSync('index.html','utf8');
-const names = ['index.html','privacy.html','thanks.html','_redirects','site.css','site.js',
+const names = ['index.html','privacy.html','terms.html','thanks.html','_redirects','site.css','site.js',
   'pixel.js','templates.json','mark.svg','logo.svg','icon96.png','apple-touch-icon.png'];
 // Each New York cut includes its BellaDit title, poster and timeline strip.
 const studio = {
