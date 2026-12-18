@@ -5,12 +5,21 @@ import {createHash} from 'node:crypto';
 const html = fs.readFileSync('index.html','utf8');
 const names = ['index.html','privacy.html','thanks.html','_redirects','site.css','site.js',
   'pixel.js','templates.json','mark.svg','logo.svg','icon96.png','apple-touch-icon.png'];
-// These title layers were rendered by the released Mac app using the public New York demo.
-for (const title of ['cinema','journal','impact','postcard','studio']) {
-  assert.ok(html.includes('data-look="'+title+'"'));
-  names.push('media/titles/'+title+'.png');
+// Each New York cut includes its BellaDit title, poster and timeline strip.
+const studio = {
+  "cinema": "7f967a6d08622df872d9cc65fa2ddcc4fd453c0f37c9b5c8214a85cbdb8f45f3",
+  "journal": "fb8f49621be42c58fd1cd1df0ed33548caf7252dad16d5afe41f6bcc4d56e2b7",
+  "impact": "536e6a59b3ae6bc3df69194921a4195c88443ed3189661f55475e86916559ef4",
+  "postcard": "f20fdea8bcb10b9d2ac28e0d24bc2dda1aaed16c978db713034b9de3caf87cfa",
+  "studio": "971c92036c8a23469cb46cc0ec37165c408ec27807634350e22989dbeb126de9"
+};
+assert.deepEqual([...html.matchAll(/data-look="([^"]+)"/g)].map(m => m[1]), Object.keys(studio));
+assert.match(html, /id="city"[^>]*src="media\/studio\/cinema\.mp4"/);
+for (const [style, digest] of Object.entries(studio)) {
+  const path = 'media/studio/'+style;
+  assert.equal(createHash('sha256').update(fs.readFileSync(path+'.mp4')).digest('hex'),digest,path);
+  names.push(path+'.mp4',path+'.jpg',path+'-strip.jpg');
 }
-names.push('media/titles/cuts.jpg');
 // Publish only the approved video set. A replacement under the same
 // filename must also be explicitly reviewed in the deployment manifest.
 const videos = {
@@ -36,7 +45,7 @@ for (const name of fs.readdirSync('fonts')) {
 const ids = [...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
 assert.equal(ids.length, new Set(ids).size, 'Duplicate HTML id');
 for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.includes(target), target);
-for (const id of ['city','seek','type-layer','screening','play-cut','checkout','activation']) {
+for (const id of ['city','seek','track-look','screening','play-cut','checkout','activation']) {
   assert.ok(ids.includes(id), id);
 }
 for (const [, key] of html.matchAll(/data-(?:key|demo)="([^"]+)"/g)) {

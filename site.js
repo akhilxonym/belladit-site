@@ -70,19 +70,22 @@
     }
   });
 
-  // Replay a public sample. Title layers are unmodified BellaDit renders.
-  const sample = $('#city'), layer = $('#type-layer'), seek = $('#seek');
+  // Keep the next edit ready while the current edit plays.
+  let sample = $('#city'), queued = $('#canvas video[hidden]');
+  const seek = $('#seek');
   const desk = $('.desk'), monitor = $('.monitor'), expand = $('#expand-demo');
   const room = $('#screening'), canvas = $('#canvas'), play = $('#play-cut');
   const sampleStatus = $('#sample-status');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const styles = all('[data-look]');
-  const nextTitle = new Image();
+  const asset = index => 'media/studio/' + styles[index].dataset.look;
+  const nextIndex = () => (styleIndex + 1) % styles.length;
+  const strip = new Image();
   const autoplayAllowed = () => !reduced.matches && !navigator.connection?.saveData;
   let frame, styleIndex = 0, inView = false;
   // A visitor pause or seek should survive scrolling, hiding the tab and viewing Reels.
   let wantsPlayback = autoplayAllowed();
-  sample.muted = true;
+  sample.muted = queued.muted = true;
 
   function draw() {
     const time = sample.currentTime;
@@ -111,8 +114,9 @@
       return;
     }
     if (!sample.paused) return;
-    sample.play().catch(error => {
-      if (error.name === 'AbortError') return;
+    const current = sample;
+    current.play().catch(error => {
+      if (current !== sample || error.name === 'AbortError') return;
       if (error.name !== 'NotAllowedError') {
         sampleStatus.textContent = 'Playback unavailable. Try opening a Reel below.';
       }
@@ -124,40 +128,53 @@
     if (wantsPlayback && sample.ended) sample.currentTime = 0;
     syncSample();
   }
+  function prepare(index) {
+    const src = asset(index);
+    if (queued.getAttribute('src') === src + '.mp4' && !queued.error) return;
+    queued.poster = src + '.jpg';
+    queued.src = src + '.mp4';
+    strip.src = src + '-strip.jpg';
+  }
   function selectStyle(index) {
+    if (index === styleIndex) return;
+    prepare(index);
+    sample.pause();
+    sample.hidden = true;
+    sample.removeAttribute('id');
+    [sample, queued] = [queued, sample];
+    sample.id = 'city';
+    sample.hidden = false;
     styleIndex = index;
     const selected = styles[index];
-    const label = selected.textContent;
     styles.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
-    layer.src = 'media/titles/' + selected.dataset.look + '.png';
-    layer.alt = 'New York in the ' + label + ' style';
-    $('#track-look').textContent = label;
-    // Fetch the following layer during playback so the title changes with the cut.
-    const next = styles[(index + 1) % styles.length];
-    nextTitle.src = 'media/titles/' + next.dataset.look + '.png';
+    $('.filmstripe').style.backgroundImage = 'url("' + asset(index) + '-strip.jpg")';
+    $('.titletrack span').textContent = selected.dataset.title;
+    $('#track-look').textContent = selected.textContent;
+    sampleStatus.textContent = '';
+    // Show the designed title when a paused visitor compares styles.
+    sample.currentTime = wantsPlayback ? 0 : 0.75;
+    draw();
+    reflectPlayback();
+    syncSample();
   }
-  selectStyle(0);
-  styles.forEach((btn, index) => btn.addEventListener('click', () => {
-    if (index === styleIndex) return;
-    selectStyle(index);
-    if (!sample.paused) sample.currentTime = 0;
-  }));
+  styles.forEach((btn, index) => btn.addEventListener('click', () => selectStyle(index)));
   canvas.addEventListener('click', toggleSample);
   play.addEventListener('click', toggleSample);
-  sample.addEventListener('play', reflectPlayback);
-  sample.addEventListener('pause', reflectPlayback);
-  // Let the media clock drive the rotation, including on slower connections.
-  sample.addEventListener('ended', () => {
-    if (!wantsPlayback || !sample.ended) return;
-    selectStyle((styleIndex + 1) % styles.length);
-    sample.currentTime = 0;
-    draw();
-    syncSample();
-  });
-  sample.addEventListener('seeked', draw);
-  sample.addEventListener('error', () => {
-    sampleStatus.textContent = 'Sample unavailable. Try the Reel gallery below.';
-  });
+  for (const video of [sample, queued]) {
+    video.addEventListener('play', () => { if (video === sample) reflectPlayback(); });
+    video.addEventListener('pause', () => { if (video === sample) reflectPlayback(); });
+    video.addEventListener('seeked', () => { if (video === sample) draw(); });
+    video.addEventListener('playing', () => {
+      if (video === sample && !navigator.connection?.saveData) prepare(nextIndex());
+    });
+    // Advance only after the last frame, even when the connection stalls.
+    video.addEventListener('ended', () => {
+      if (video === sample && video.ended && wantsPlayback) selectStyle(nextIndex());
+    });
+    video.addEventListener('error', () => {
+      if (video === sample) sampleStatus.textContent = 'Try another edit or the Reel gallery below.';
+    });
+  }
   seek.addEventListener('input', () => {
     wantsPlayback = false;
     sample.pause();
