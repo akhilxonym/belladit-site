@@ -87,13 +87,21 @@
   let wantsPlayback = autoplayAllowed();
   sample.muted = queued.muted = true;
 
+  const isAfterglow = () => styles[styleIndex].dataset.look === 'afterglow';
+  const runTime = () => Number(styles[styleIndex].dataset.seconds || 6);
+  const editName = () => isAfterglow() ? 'Afterglow' : styles[styleIndex].textContent;
+  function timecode(time) {
+    const tenths = Math.floor(time * 10);
+    const pad = n => String(n).padStart(2, '0');
+    return pad(Math.floor(tenths / 600)) + ':' + pad(Math.floor(tenths / 10) % 60) + '.' + tenths % 10;
+  }
   function draw() {
-    const time = sample.currentTime;
-    const decimal = Math.floor(time * 10);
+    const total = runTime();
+    const time = Math.min(sample.currentTime, total);
     seek.value = time;
-    seek.setAttribute('aria-valuetext', time.toFixed(1) + ' seconds of 6');
-    $('.scrubber').style.setProperty('--progress', (time / 6 * 100) + '%');
-    $('#clock').textContent = '00:0' + Math.floor(decimal / 10) + '.' + (decimal % 10);
+    seek.setAttribute('aria-valuetext', time.toFixed(1) + ' seconds of ' + total);
+    $('.scrubber').style.setProperty('--progress', (time / total * 100) + '%');
+    $('#clock').textContent = timecode(time);
   }
   function tick() {
     draw();
@@ -102,9 +110,9 @@
   function reflectPlayback() {
     cancelAnimationFrame(frame);
     const active = !sample.paused && !sample.ended;
-    const label = (active ? 'Pause' : 'Play') + ' silent New York edit';
-    canvas.setAttribute('aria-label', (active ? 'Pause' : 'Play') + ' New York preview');
-    play.setAttribute('aria-label', label);
+    const action = active ? 'Pause' : 'Play';
+    canvas.setAttribute('aria-label', action + ' ' + editName() + ' preview');
+    play.setAttribute('aria-label', action + ' silent ' + editName() + ' edit');
     play.innerHTML = icon(active ? 'pause' : 'play');
     if (active) tick();
   }
@@ -149,14 +157,21 @@
     styles.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
     $('.filmstripe').style.backgroundImage = 'url("' + asset(index) + '-strip.jpg")';
     $('.titletrack span').textContent = selected.dataset.title;
-    $('#track-look').textContent = selected.textContent;
+    $('#track-look').textContent = isAfterglow() ? 'Marvel Special' : editName();
+    $('.demo-label').textContent = isAfterglow() ? 'Marvel Special' : 'New York series';
+    $('#demo-name').textContent = isAfterglow() ? 'Afterglow' : 'New York';
+    $('#ratio').textContent = isAfterglow() ? '16:7' : '16:9';
+    seek.max = runTime();
+    seek.setAttribute('aria-label', 'Scrub the ' + editName() + ' edit');
+    $('#runtime').textContent = timecode(runTime());
     sampleStatus.textContent = '';
     // Show the designed title when a paused visitor compares styles.
-    sample.currentTime = wantsPlayback ? 0 : 0.75;
+    sample.currentTime = wantsPlayback ? 0 : (isAfterglow() ? 29.6 : 0.75);
     draw();
     reflectPlayback();
     syncSample();
   }
+  draw();
   styles.forEach((btn, index) => btn.addEventListener('click', () => selectStyle(index)));
   canvas.addEventListener('click', toggleSample);
   play.addEventListener('click', toggleSample);
@@ -181,8 +196,10 @@
     sample.currentTime = Number(seek.value);
     draw();
   });
-  function present(expanded) {
+  let returnFocus;
+  function present(expanded, opener = expand) {
     if (expanded) {
+      returnFocus = opener;
       room.append(monitor);
       room.showModal();
     } else {
@@ -192,7 +209,8 @@
     expand.title = label;
     expand.setAttribute('aria-label', label);
     expand.innerHTML = icon(expanded ? 'close' : 'expand');
-    expand.focus({preventScroll:true});
+    const focusTarget = !expanded && returnFocus?.isConnected ? returnFocus : expand;
+    focusTarget.focus({preventScroll:true});
     sync();
   }
   expand.addEventListener('click', () => room.open ? room.close() : present(true));
@@ -213,9 +231,9 @@
     movie: ['A film that follows the whole trip.',
       'Arrange scenes into chapters, keep key conversations together and use cutaways to connect them. Check the outline before building the movie.',
       'Use BellaDit to plan a movie from my trip folder. Put the chapters in travel order, keep the camera sound and show me the outline before you cut.'],
-    series: ['Give each episode its own arc.',
-      'Group scenes by day or place. Review the openings and endings together, then check for repeated footage and gaps across episodes.',
-      'Use BellaDit to plan three episodes from my trip folder. Give each one a distinct opening and ending. Flag missing scenes or repeated shots.']
+    series: ['Tell the story in your own voice.',
+      'Compare three cuts of an episode. Keep complete conversations, mix narration with location sound and music, then export chapters and subtitles.',
+      'Use BellaDit to plan the next episode from my trip folder. Show me three different openings and story arcs. Leave space for my recorded narration and flag any repeated shots.']
   };
   all('[data-output]').forEach(btn => btn.addEventListener('click', () => {
     all('[data-output]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
@@ -366,14 +384,41 @@
   const pageSize = 30;
   let rows = [], groups = [], page = 0, pendingExample;
   const normal = value => value.toLowerCase().replace(/[-–—]/g, ' ');
-  const status = item => item[9]?.since ? 'New in 1.9.0' : 'Included';
+  const latest = '1.10.0';
+  const status = item => item[9]?.since === latest ? 'New in ' + latest :
+    item[9]?.since ? 'Added in ' + item[9].since : 'Included';
+
+  function replayAfterglow(event) {
+    wantsPlayback = true;
+    selectStyle(0);
+    sample.currentTime = 0;
+    present(true, event.currentTarget);
+  }
+  function specialPrompt(item) {
+    const title = $('#special-title').value.toUpperCase();
+    const format = $('#special-format').value;
+    return 'Use BellaDit’s “' + item[1] + '” template (' + item[0] + ') with [my footage folder]. ' +
+      'Make a ' + item[4] + '-second ' + format + ' opening with “' + title + '” as the final 3D title. ' +
+      'Choose eight distinct shots in this order — ' + item[3].join(', ') + '. ' +
+      'Ask me for missing shots. Use marvel_afterglow to check the selection and framing. ' +
+      'Match the reflection to the sunglasses and the portrait to the billboard. ' +
+      'Show me a preview with no narration. Wait for my approval before rendering the master and exporting.';
+  }
 
   function choose(index, variant = 0) {
     const groupRows = groups[index];
     const item = groupRows[variant];
     for (const btn of choices.children) btn.setAttribute('aria-pressed', String(Number(btn.dataset.index) === index));
     const [id, title, group, shots, seconds, , cue, ref, , info] = item;
-    const timing = seconds ? '<span>' + seconds + 's · ' + shots.length + (shots.length === 1 ? ' clip' : ' clips') + '</span>' : '';
+    const special = id === 'marvel-afterglow';
+    const options = special ?
+      '<button type="button" id="replay-special">' + icon('play') + ' Watch widescreen demo</button>' +
+      '<div class="special-options"><label>3D title<input id="special-title" type="text" required pattern="[A-Za-z0-9]{2,12}" ' +
+      'title="Use 2–12 letters (A–Z) or numbers" value="BELLADIT" spellcheck="false" autocomplete="off"></label>' +
+      '<label>Format<select id="special-format"><option value="cinema">Cinema · 16:7</option>' +
+      '<option value="portrait">Portrait · 9:16</option></select></label></div>' : '';
+    const unit = special ? 'shots' : shots.length === 1 ? 'clip' : 'clips';
+    const timing = seconds ? '<span>' + seconds + 's · ' + shots.length + ' ' + unit + '</span>' : '';
     const list = Array.isArray(shots) ?
       '<ol class="shots">' + shots.map(shot => '<li' + (shot === cue[0] ? ' class="target"' : '') + '>' + text(shot) + '</li>').join('') + '</ol>' :
       '<p>' + text(shots) + '</p>';
@@ -390,8 +435,10 @@
       '<div class="cut-options" role="group" aria-label="Compare cuts">' + groupRows.map((row, i) =>
         '<button data-variant="' + i + '" aria-pressed="' + (i === variant) + '">' + text(row[9].format) +
         ' <small>' + row[4] + 's</small></button>').join('') + '</div>' : '';
+    const heading = special ? text(title).replace(' · ', '<span class="special-subtitle"> · </span>') :
+      text(compare ? info.subject : title);
     plan.innerHTML = '<div class="meta">' + text(labels[group]) + timing + '<span>' + status(item) + '</span></div><h3>' +
-      text(compare ? info.subject : title) + '</h3>' + compare + '<h4>What to shoot</h4>' + list + moment + credit +
+      heading + '</h3>' + compare + options + '<h4>What to shoot</h4>' + list + moment + credit +
       '<div class="plan-actions"><button class="button" id="brief">' + icon('copy') + ' Copy Claude prompt</button>' +
       '<button id="copy-shots">' + icon('copy') + ' Copy shot list</button></div>';
     const prompt = 'Use BellaDit to make a vertical Reel from [my footage folder] with the “' + title +
@@ -401,7 +448,11 @@
     const listText = ['BellaDit · ' + title + (seconds ? ' · ' + seconds + 's' : ''),
       ...(Array.isArray(shots) ? shots.map((s,i) => (i + 1) + '. ' + s) : [shots]),
       ...(cue.length ? ['Beat at ' + cue[1] + 's · ' + cue[0]] : [])].join('\n');
-    $('#brief').addEventListener('click', e => copy(e.currentTarget, prompt));
+    if (special) $('#replay-special').addEventListener('click', replayAfterglow);
+    $('#brief').addEventListener('click', e => {
+      if (special && !$('#special-title').reportValidity()) return;
+      copy(e.currentTarget, special ? specialPrompt(item) : prompt);
+    });
     $('#copy-shots').addEventListener('click', e => copy(e.currentTarget, listText));
     for (const button of plan.querySelectorAll('[data-variant]')) {
       button.onclick = () => {
@@ -470,6 +521,11 @@
   function resetFilters() {
     search.value = category.value = duration.value = edition.value = '';
   }
+  $('#afterglow-link').addEventListener('click', () => {
+    resetFilters();
+    pendingExample = 'marvel-afterglow';
+    if (rows.length) filter();
+  });
   $('#match').addEventListener('click', () => {
     player.close();
     pendingExample = matches[reels[current].dataset.key];
@@ -480,7 +536,7 @@
   });
   async function load() {
     try {
-      const response = await fetch('templates.json?v=190.1');
+      const response = await fetch('templates.json?v=1100.1');
       if (!response.ok) throw Error('Catalog unavailable');
       const catalog = await response.json();
       rows = catalog.map(item => {
@@ -488,7 +544,7 @@
         return { item, key:info?.subject ? group + '/' + info.subject : id,
           words:normal([id, title, group, labels[group], shots, tags].flat().join(' ')),
           length:!seconds ? '' : seconds < 10 ? 'short' : seconds <= 15 ? 'medium' : 'long',
-          version:info?.since ? 'new' : 'earlier' };
+          version:info?.since === latest ? 'new' : info?.since || 'earlier' };
       });
       filter();
     } catch {

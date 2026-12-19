@@ -125,6 +125,20 @@ dialog[open]{display:grid;grid-template-columns:45% 55%;align-items:center}
 .source p{margin-top:4px}
 .plan .button{display:inline-flex;background:var(--ink);color:white;min-height:46px;font-size:14px;margin-top:24px}
 .plan .button svg{width:16px}
+.special-options{display:flex;align-items:end;flex-wrap:wrap;gap:12px;margin-top:20px}
+.special-options label{display:grid;gap:5px;color:#514e4a;font-size:13px;font-weight:bold}
+.special-options input,.special-options select{height:42px;border:1px solid var(--line);border-radius:9px;padding:0 10px;color:var(--ink);background:#faf9f7;font:400 16px Inter,Arial,sans-serif}
+.special-options input{width:14ch;text-transform:uppercase}
+@media(max-width:480px){
+ .special-subtitle{display:block;font-size:0}
+ .special-options{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .special-options label{min-width:0}
+ .special-options input{width:100%;min-width:0}
+}
+.special-options input:invalid{border-color:var(--accent)}
+#replay-special{display:inline-flex;align-items:center;gap:6px;color:var(--accent);font-size:14px;font-weight:bold;margin-top:12px}
+#replay-special:hover{text-decoration:underline;text-underline-offset:4px}
+#replay-special .icon{width:16px}
 .plan-actions{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap;margin-top:22px}
 .plan-actions .button{margin:0}
 #copy-shots{font:700 14px var(--action);display:inline-flex;align-items:center;gap:8px;min-height:42px;color:var(--accent)}
@@ -368,7 +382,7 @@ footer{padding:44px 0}
 /* The first cut */
 :root{--bg:#0d0d0f;--coral:#ff714e;--paper:#f7f4ef;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
 body[data-page=home] header{background:#0d0d0ff0;backdrop-filter:blur(18px);position:sticky;top:0;z-index:9}
-body[data-page=home] :is(section,[id=features],[id=faq],[id=using]){scroll-margin-top:74px}
+body[data-page=home] :is(section,[id=features],[id=faq],[id=using],[id=plan]){scroll-margin-top:74px}
 .head{height:76px}
 .head .light{background:var(--coral)}
 .head .light:hover{background:#ff8f71}
@@ -403,17 +417,17 @@ body[data-page=home] :is(section,[id=features],[id=faq],[id=using]){scroll-margi
 .monitor-head svg.icon,.transport svg.icon{width:16px;height:16px}
 .monitor-head button:hover,.transport button:hover{color:var(--coral)}
 #canvas{position:relative;display:block;width:calc(100% - 2 * var(--pad));margin:auto;aspect-ratio:16/9;overflow:hidden;border-radius:7px;isolation:isolate;background:#0c1015}
-#canvas video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+#canvas video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 #canvas video[hidden]{display:none}
 .transport{padding:0 var(--pad);gap:2px;color:#bab9c1}
 .transport button{margin-left:-12px;color:white}
 #clock{color:#fff}
-.filename{margin-left:auto;font-size:10px}
-.filename span{color:#ff8668}
+.filename{margin-left:auto;font-size:10px;color:#ff8668}
+.filename span{color:#c6c4c6}
 .scrubber{--progress:0%;margin:3px var(--pad) 0;position:relative;isolation:isolate}
 .scrubber input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
 .scrubber:focus-within{outline:2px solid var(--coral);outline-offset:4px}
-.filmstripe{background:#25262a url(media/studio/cinema-strip.jpg) center/100% 100% no-repeat;height:clamp(30px,3vw,48px);border-radius:5px;position:relative}
+.filmstripe{background:#25262a url(media/studio/afterglow-strip.jpg) center/100% 100% no-repeat;height:clamp(30px,3vw,48px);border-radius:5px;position:relative}
 .filmstripe:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0 calc(8.33333% - 2px),#121216 0 8.33333%);border-radius:inherit}
 .titletrack{font:600 11px var(--action);gap:8px;line-height:1;color:#ffdece;border-radius:5px;border:1px solid #ff744b7d;background:#673728;margin-top:4px;height:26px;padding:0 10px}
 .titletrack b{font:bold 14px Georgia,serif;color:#ff9c77}
@@ -425,6 +439,7 @@ body[data-page=home] :is(section,[id=features],[id=faq],[id=using]){scroll-margi
 .looks button[aria-pressed=true]{background:#fff1e9;color:#27201e;box-shadow:0 1px 4px #0007}
 .looks button[aria-pressed=false]:hover{background:#ffffff13;color:white}
 .hint{gap:9px;justify-content:center;font-size:13px;letter-spacing:.005em;color:#c2bcc1;position:absolute;top:calc(100% + 6px);left:0;right:0}
+.hint a:hover{color:#fff}
 .hint svg{color:var(--coral);order:1;width:39px;transform:translateY(-3px)}
 #sample-status{display:block;color:#ff9676;font-size:12px}
 #screening[open]{display:block;width:min(92vw,calc((96dvh - 260px)*1.77),1110px);min-width:min(92vw,490px);background:transparent;border:0;overflow:auto;border-radius:20px}

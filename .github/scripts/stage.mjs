@@ -5,16 +5,16 @@ import {createHash} from 'node:crypto';
 const html = fs.readFileSync('index.html','utf8');
 const names = ['index.html','privacy.html','terms.html','thanks.html','_redirects','site.css','site.js',
   'pixel.js','templates.json','mark.svg','logo.svg','icon96.png','apple-touch-icon.png'];
-// Each New York cut includes its BellaDit title, poster and timeline strip.
+// Each Studio edit has a poster and a matching timeline strip.
 const studio = {
-  "cinema": "7f967a6d08622df872d9cc65fa2ddcc4fd453c0f37c9b5c8214a85cbdb8f45f3",
+  "afterglow": "95f303ccc0f889d2e420385a8bd2e3b02524d66fc9a89887dfcb5d415fe0630a",
   "journal": "fb8f49621be42c58fd1cd1df0ed33548caf7252dad16d5afe41f6bcc4d56e2b7",
   "impact": "536e6a59b3ae6bc3df69194921a4195c88443ed3189661f55475e86916559ef4",
   "postcard": "f20fdea8bcb10b9d2ac28e0d24bc2dda1aaed16c978db713034b9de3caf87cfa",
   "studio": "971c92036c8a23469cb46cc0ec37165c408ec27807634350e22989dbeb126de9"
 };
 assert.deepEqual([...html.matchAll(/data-look="([^"]+)"/g)].map(m => m[1]), Object.keys(studio));
-assert.match(html, /id="city"[^>]*src="media\/studio\/cinema\.mp4"/);
+assert.match(html, /id="city"[^>]*src="media\/studio\/afterglow\.mp4"/);
 for (const [style, digest] of Object.entries(studio)) {
   const path = 'media/studio/'+style;
   assert.equal(createHash('sha256').update(fs.readFileSync(path+'.mp4')).digest('hex'),digest,path);
@@ -58,16 +58,23 @@ assert.match(html,/id="activation"/);
 const catalog = JSON.parse(fs.readFileSync('templates.json'));
 const categoryMenu = html.match(/id="category">([\s\S]*?)<\/select>/)[1];
 const categories = new Set([...categoryMenu.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]));
-assert.equal(catalog.length, 3040);
+assert.equal(catalog.length, 3041);
 assert.equal(new Set(catalog.map(row => row[0])).size, catalog.length, 'Duplicate template ID');
 assert.equal(catalog.filter(row => row[9]?.since === '1.9.0').length, 2725);
-assert.match(html, /Get BellaDit 1\.9\.0/);
+assert.equal(catalog.filter(row => row[9]?.since === '1.10.0').length, 1);
+const special = catalog[0];
+assert.equal(special[0], 'marvel-afterglow');
+assert.equal(special[3].length, 8);
+assert.equal(special[4], 34.8);
+assert.equal(Number(html.match(/id="seek"[^>]*max="([\d.]+)"/)[1]), special[4]);
+assert.equal(Number(html.match(/data-look="afterglow"[^>]*data-seconds="([\d.]+)"/)[1]), special[4]);
+assert.match(html, /Get BellaDit 1\.10\.0/);
 assert.doesNotMatch(html, /Preview only|1\.8\.1/);
 for (const [id,title,group,shots,seconds,count,cue,refs,tags,info] of catalog) {
   assert.ok(id && title && categories.has(group) && shots.length, id);
   assert.ok(Array.isArray(tags) && Array.isArray(refs) && Array.isArray(cue), id);
   if (info) {
-    assert.equal(info.since, '1.9.0');
+    assert.equal(info.since, id === special[0] ? '1.10.0' : '1.9.0');
     assert.ok(Array.isArray(shots) && seconds > 0 && count > 0, id);
     if (info.subject) assert.ok(info.format, id);
   }
