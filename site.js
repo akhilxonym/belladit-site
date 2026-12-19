@@ -366,7 +366,7 @@
   const pageSize = 30;
   let rows = [], groups = [], page = 0, pendingExample;
   const normal = value => value.toLowerCase().replace(/[-–—]/g, ' ');
-  const status = item => item[9]?.preview ? 'Preview' : 'In v1.8.1';
+  const status = item => item[9]?.since ? 'New in 1.9.0' : 'Included';
 
   function choose(index, variant = 0) {
     const groupRows = groups[index];
@@ -392,15 +392,17 @@
         ' <small>' + row[4] + 's</small></button>').join('') + '</div>' : '';
     plan.innerHTML = '<div class="meta">' + text(labels[group]) + timing + '<span>' + status(item) + '</span></div><h3>' +
       text(compare ? info.subject : title) + '</h3>' + compare + '<h4>What to shoot</h4>' + list + moment + credit +
-      '<button class="button" id="brief">' + icon('copy') + (info?.preview ? ' Copy shot list' : ' Copy Claude prompt') + '</button>';
-    const prompt = info?.preview ?
-      ['BellaDit preview · ' + title + ' · ' + seconds + 's', ...shots.map((s,i) => (i+1) + '. ' + s),
-        ...(cue.length ? ['Beat at ' + cue[1] + 's · ' + cue[0]] : [])].join('\n') :
-      'Use BellaDit to make a vertical Reel from [my footage folder] with the “' + title +
+      '<div class="plan-actions"><button class="button" id="brief">' + icon('copy') + ' Copy Claude prompt</button>' +
+      '<button id="copy-shots">' + icon('copy') + ' Copy shot list</button></div>';
+    const prompt = 'Use BellaDit to make a vertical Reel from [my footage folder] with the “' + title +
       '” template (' + id + '). Pick the best matching clips and show me a preview.' +
       (cue.length ? ' Time the ' + cue[0] + ' at ' + cue[1] + 's.' : '') +
       ' Suggest Instagram audio and give me a version without the backing track. Keep my voice.';
+    const listText = ['BellaDit · ' + title + (seconds ? ' · ' + seconds + 's' : ''),
+      ...(Array.isArray(shots) ? shots.map((s,i) => (i + 1) + '. ' + s) : [shots]),
+      ...(cue.length ? ['Beat at ' + cue[1] + 's · ' + cue[0]] : [])].join('\n');
     $('#brief').addEventListener('click', e => copy(e.currentTarget, prompt));
+    $('#copy-shots').addEventListener('click', e => copy(e.currentTarget, listText));
     for (const button of plan.querySelectorAll('[data-variant]')) {
       button.onclick = () => {
         choose(index, Number(button.dataset.variant));
@@ -473,12 +475,12 @@
     pendingExample = matches[reels[current].dataset.key];
     resetFilters();
     category.value = 'classic';
-    edition.value = 'included';
+    edition.value = '';
     if (rows.length) filter();
   });
   async function load() {
     try {
-      const response = await fetch('templates.json?v=3040.1');
+      const response = await fetch('templates.json?v=190.1');
       if (!response.ok) throw Error('Catalog unavailable');
       const catalog = await response.json();
       rows = catalog.map(item => {
@@ -486,7 +488,7 @@
         return { item, key:info?.subject ? group + '/' + info.subject : id,
           words:normal([id, title, group, labels[group], shots, tags].flat().join(' ')),
           length:!seconds ? '' : seconds < 10 ? 'short' : seconds <= 15 ? 'medium' : 'long',
-          version:info?.preview ? 'preview' : 'included' };
+          version:info?.since ? 'new' : 'earlier' };
       });
       filter();
     } catch {

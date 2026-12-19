@@ -125,6 +125,11 @@ dialog[open]{display:grid;grid-template-columns:45% 55%;align-items:center}
 .source p{margin-top:4px}
 .plan .button{display:inline-flex;background:var(--ink);color:white;min-height:46px;font-size:14px;margin-top:24px}
 .plan .button svg{width:16px}
+.plan-actions{display:flex;gap:8px 20px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.plan-actions .button{margin:0}
+#copy-shots{font:700 14px var(--action);display:inline-flex;align-items:center;gap:8px;min-height:42px;color:var(--accent)}
+#copy-shots svg{width:16px}
+#copy-shots:hover{text-decoration:underline;text-underline-offset:4px}
 .plan .fallback{margin-top:12px;color:var(--ink)}
 .caption{font-size:14px;margin-top:20px}
 .caption a{margin-left:4px}

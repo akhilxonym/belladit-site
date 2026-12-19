@@ -60,12 +60,14 @@ const categoryMenu = html.match(/id="category">([\s\S]*?)<\/select>/)[1];
 const categories = new Set([...categoryMenu.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]));
 assert.equal(catalog.length, 3040);
 assert.equal(new Set(catalog.map(row => row[0])).size, catalog.length, 'Duplicate template ID');
-assert.equal(catalog.filter(row => !row[9]?.preview).length, 315);
+assert.equal(catalog.filter(row => row[9]?.since === '1.9.0').length, 2725);
+assert.match(html, /Get BellaDit 1\.9\.0/);
+assert.doesNotMatch(html, /Preview only|1\.8\.1/);
 for (const [id,title,group,shots,seconds,count,cue,refs,tags,info] of catalog) {
   assert.ok(id && title && categories.has(group) && shots.length, id);
   assert.ok(Array.isArray(tags) && Array.isArray(refs) && Array.isArray(cue), id);
   if (info) {
-    assert.equal(info.preview, true);
+    assert.equal(info.since, '1.9.0');
     assert.ok(Array.isArray(shots) && seconds > 0 && count > 0, id);
     if (info.subject) assert.ok(info.format, id);
   }
