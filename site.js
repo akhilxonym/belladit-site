@@ -358,17 +358,22 @@
     }
   }
 
-  // Public examples include the shot names and suggested cue, never the executable edit definitions.
+  // Public shot lists only. A preview is never offered as an installed command.
   const category = $('#category'), search = $('#search'), choices = $('#choices'), plan = $('#plan');
-  const labels = Object.fromEntries(Array.from(category.options, opt =>
-    [opt.value, opt.textContent.replace(/ \(\d+\)$/, '')]));
-  let rows = [], filtered = [];
-  function choose(id) {
-    const item = filtered.find(row => row[0] === id);
-    if (!item) return;
-    for (const btn of choices.children) btn.setAttribute('aria-pressed', String(btn.dataset.id === id));
-    const [, title, group, shots, seconds, count, cue, ref] = item;
-    const timing = seconds ? '<span>' + seconds + 's · ' + count + ' shots</span>' : '';
+  const duration = $('#duration'), edition = $('#edition');
+  const labels = Object.fromEntries(Array.from(category.options, opt => [opt.value, opt.textContent]));
+  const number = n => n.toLocaleString('en-US');
+  const pageSize = 30;
+  let rows = [], groups = [], page = 0, pendingExample;
+  const normal = value => value.toLowerCase().replace(/[-–—]/g, ' ');
+  const status = item => item[9]?.preview ? 'Preview' : 'In v1.8.1';
+
+  function choose(index, variant = 0) {
+    const groupRows = groups[index];
+    const item = groupRows[variant];
+    for (const btn of choices.children) btn.setAttribute('aria-pressed', String(Number(btn.dataset.index) === index));
+    const [id, title, group, shots, seconds, , cue, ref, , info] = item;
+    const timing = seconds ? '<span>' + seconds + 's · ' + shots.length + (shots.length === 1 ? ' clip' : ' clips') + '</span>' : '';
     const list = Array.isArray(shots) ?
       '<ol class="shots">' + shots.map(shot => '<li' + (shot === cue[0] ? ' class="target"' : '') + '>' + text(shot) + '</li>').join('') + '</ol>' :
       '<p>' + text(shots) + '</p>';
@@ -381,65 +386,119 @@
       credit = '<div class="source">Source Reel · ' + link('p/' + encodeURIComponent(post), '@' + handle) +
         ' · ' + text(published) + '<p>Instagram audio · ' + link('reels/audio/' + encodeURIComponent(audio), title || 'Open sound') + '</p></div>';
     }
-    plan.innerHTML = '<div class="meta">' + text(labels[group]) + timing + '</div><h3>' +
-      text(title) + '</h3><h4>What to shoot</h4>' + list + moment + credit +
-      '<button class="button" id="brief">' + icon('copy') + ' Copy Claude prompt</button>';
-    const prompt = 'Use BellaDit to make a vertical Reel from [my footage folder] with the “' + title +
+    const compare = groupRows.length > 1 ?
+      '<div class="cut-options" role="group" aria-label="Compare cuts">' + groupRows.map((row, i) =>
+        '<button data-variant="' + i + '" aria-pressed="' + (i === variant) + '">' + text(row[9].format) +
+        ' <small>' + row[4] + 's</small></button>').join('') + '</div>' : '';
+    plan.innerHTML = '<div class="meta">' + text(labels[group]) + timing + '<span>' + status(item) + '</span></div><h3>' +
+      text(compare ? info.subject : title) + '</h3>' + compare + '<h4>What to shoot</h4>' + list + moment + credit +
+      '<button class="button" id="brief">' + icon('copy') + (info?.preview ? ' Copy shot list' : ' Copy Claude prompt') + '</button>';
+    const prompt = info?.preview ?
+      ['BellaDit preview · ' + title + ' · ' + seconds + 's', ...shots.map((s,i) => (i+1) + '. ' + s),
+        ...(cue.length ? ['Beat at ' + cue[1] + 's · ' + cue[0]] : [])].join('\n') :
+      'Use BellaDit to make a vertical Reel from [my footage folder] with the “' + title +
       '” template (' + id + '). Pick the best matching clips and show me a preview.' +
       (cue.length ? ' Time the ' + cue[0] + ' at ' + cue[1] + 's.' : '') +
       ' Suggest Instagram audio and give me a version without the backing track. Keep my voice.';
     $('#brief').addEventListener('click', e => copy(e.currentTarget, prompt));
+    for (const button of plan.querySelectorAll('[data-variant]')) {
+      button.onclick = () => {
+        choose(index, Number(button.dataset.variant));
+        plan.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      };
+    }
   }
-  function filter() {
-    const query = search.value.toLowerCase().trim().split(/\s+/);
-    filtered = rows.filter(([id, title, group, shots, , , , , tags]) => {
-      if (category.value && group !== category.value) return false;
-      const words = [id, title, group, labels[group], shots, tags].flat().join(' ').toLowerCase();
-      return query.every(word => words.includes(word));
-    });
-    $('#result').textContent = filtered.length + (filtered.length === 1 ? ' template' : ' templates');
+  function showPage(index) {
+    page = Math.floor(index / pageSize);
+    const start = page * pageSize;
+    const pages = Math.ceil(groups.length / pageSize);
+    $('#paging').hidden = pages <= 1;
+    $('#previous-page').disabled = !page;
+    $('#next-page').disabled = page + 1 >= pages;
+    $('#page-number').textContent = pages ? (page + 1) + ' / ' + pages : '';
     choices.scrollTop = 0;
-    if (!filtered.length) {
+    if (!groups.length) {
       choices.innerHTML = '<p>No templates match these filters.</p>';
       plan.innerHTML = '<h3>Try another shot</h3><p>Search for a moment like “summit” or reset the filters to see every template.</p>';
       return;
     }
-    choices.innerHTML = filtered.map(([id, title, group]) =>
-      '<button data-id="' + text(id) + '"><span>' + text(title) + '<small>' + text(labels[group]) +
-      '</small></span>' + icon('arrow') + '</button>').join('');
-    choose(filtered[0][0]);
+    choices.innerHTML = groups.slice(start, start + pageSize).map((cuts, i) => {
+      const row = cuts[0], count = cuts.length;
+      return '<button data-index="' + (start + i) + '"><span>' + text(count > 1 ? row[9].subject : row[1]) +
+        '<small>' + text(labels[row[2]]) + (count > 1 ? ' · ' + count + ' cuts' : '') +
+        ' · ' + status(row) + '</small></span>' + icon('arrow') + '</button>';
+    }).join('');
+    choose(index);
+    const active = choices.querySelector('[aria-pressed=true]');
+    if (index !== start) choices.scrollTop = active.getBoundingClientRect().top - choices.getBoundingClientRect().top - 5;
+  }
+  function filter() {
+    const query = normal(search.value).trim().split(/\s+/);
+    const matched = new Map();
+    let count = 0;
+    for (const {item, words, length, version, key} of rows) {
+      if ((category.value && item[2] !== category.value) || (edition.value && version !== edition.value) ||
+          (duration.value && duration.value !== length) || !query.every(word => words.includes(word))) continue;
+      if (!matched.has(key)) matched.set(key, []);
+      matched.get(key).push(item);
+      count++;
+    }
+    groups = [...matched.values()];
+    // Prioritize an exact title such as "Top-Down" over loose matches in shot names.
+    const phrase = query.join(' ');
+    if (phrase) {
+      const rank = cuts => {
+        const names = cuts.flatMap(r => [r[0], r[1], r[9]?.subject || '']).map(normal);
+        return names.includes(phrase) ? 0 : names.some(n => n.startsWith(phrase)) ? 1 :
+          names.some(n => n.includes(phrase)) ? 2 : 3;
+      };
+      groups = groups.map(cuts => ({cuts, rank:rank(cuts)})).sort((a,b) => a.rank - b.rank).map(g => g.cuts);
+    }
+    $('#result').textContent = number(count) + (count === 1 ? ' template' : ' templates');
+    const index = pendingExample ? groups.findIndex(g => g[0][0] === pendingExample) : 0;
+    pendingExample = undefined;
+    showPage(Math.max(0, index));
   }
   choices.addEventListener('click', e => {
-    const btn = e.target.closest('button[data-id]');
-    if (btn) choose(btn.dataset.id);
+    const btn = e.target.closest('button[data-index]');
+    if (btn) choose(Number(btn.dataset.index));
   });
+  $('#previous-page').onclick = () => showPage((page - 1) * pageSize);
+  $('#next-page').onclick = () => showPage((page + 1) * pageSize);
+  function resetFilters() {
+    search.value = category.value = duration.value = edition.value = '';
+  }
   $('#match').addEventListener('click', () => {
     player.close();
-    const id = matches[reels[current].dataset.key];
-    search.value = '';
+    pendingExample = matches[reels[current].dataset.key];
+    resetFilters();
     category.value = 'classic';
-    if (!rows.length) return;
-    filter();
-    choose(id);
-    const selected = choices.querySelector('[aria-pressed=true]');
-    if (selected) choices.scrollTop = selected.getBoundingClientRect().top - choices.getBoundingClientRect().top - 5;
+    edition.value = 'included';
+    if (rows.length) filter();
   });
   async function load() {
     try {
-      const response = await fetch('templates.json');
+      const response = await fetch('templates.json?v=3040.1');
       if (!response.ok) throw Error('Catalog unavailable');
-      rows = await response.json();
+      const catalog = await response.json();
+      rows = catalog.map(item => {
+        const [id, title, group, shots, seconds, , , , tags, info] = item;
+        return { item, key:info?.subject ? group + '/' + info.subject : id,
+          words:normal([id, title, group, labels[group], shots, tags].flat().join(' ')),
+          length:!seconds ? '' : seconds < 10 ? 'short' : seconds <= 15 ? 'medium' : 'long',
+          version:info?.preview ? 'preview' : 'included' };
+      });
       filter();
     } catch {
-      $('#result').textContent = 'Preview unavailable';
+      $('#result').textContent = 'Library unavailable';
       choices.innerHTML = '<p>Unable to load templates. <button id="retry">Try again</button></p>';
       $('#retry').addEventListener('click', load);
     }
   }
   search.addEventListener('input', () => { if (rows.length) filter(); });
-  category.addEventListener('change', () => { if (rows.length) filter(); });
+  for (const input of [category, duration, edition]) input.addEventListener('change', () => { if (rows.length) filter(); });
   $('#reset').addEventListener('click', () => {
-    search.value = category.value = '';
+    resetFilters();
     if (rows.length) filter(); else load();
   });
   load();

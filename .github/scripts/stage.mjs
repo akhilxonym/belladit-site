@@ -55,7 +55,22 @@ assert.equal((html.match(/data-demo=/g)||[]).length,3);
 assert.equal((html.match(/class="reel"/g)||[]).length,Object.keys(videos).length);
 assert.match(html,/https:\/\/buy\.polar\.sh\//);
 assert.match(html,/id="activation"/);
-assert.ok(JSON.parse(fs.readFileSync('templates.json')).length>=315);
+const catalog = JSON.parse(fs.readFileSync('templates.json'));
+const categoryMenu = html.match(/id="category">([\s\S]*?)<\/select>/)[1];
+const categories = new Set([...categoryMenu.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]));
+assert.equal(catalog.length, 3040);
+assert.equal(new Set(catalog.map(row => row[0])).size, catalog.length, 'Duplicate template ID');
+assert.equal(catalog.filter(row => !row[9]?.preview).length, 315);
+for (const [id,title,group,shots,seconds,count,cue,refs,tags,info] of catalog) {
+  assert.ok(id && title && categories.has(group) && shots.length, id);
+  assert.ok(Array.isArray(tags) && Array.isArray(refs) && Array.isArray(cue), id);
+  if (info) {
+    assert.equal(info.preview, true);
+    assert.ok(Array.isArray(shots) && seconds > 0 && count > 0, id);
+    if (info.subject) assert.ok(info.format, id);
+  }
+  if (cue.length) assert.ok(shots.includes(cue[0]) && cue[1] >= 0 && cue[1] < seconds, id);
+}
 for (const file of names.filter(p => p.endsWith('.html'))) {
   assert.match(fs.readFileSync(file,'utf8'),/mailto:support@belladit\.com/);
 }
