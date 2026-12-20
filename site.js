@@ -224,6 +224,39 @@
     syncSample();
   });
 
+  // The site only illustrates the workflow. Recording and generation happen in Studio.
+  const scenes = all('.scene-steps button');
+  scenes.forEach(btn => btn.addEventListener('click', () => {
+    for (const step of scenes) {
+      step.setAttribute('aria-pressed', String(step === btn));
+      document.getElementById(step.getAttribute('aria-controls')).hidden = step !== btn;
+    }
+  }));
+  const voiceNote = $('#voice-note'), voicePrompt = $('#voice-prompt');
+  const voiceCopy = $('[data-copy="voice-prompt"]'), showPrompt = $('.show-prompt');
+  const voiceOptions = {
+    record: [voiceNote.textContent, voicePrompt.textContent],
+    clone: [
+      'Studio guides you through cloning your voice in ElevenLabs. Approve a preview of up to 10 seconds before the full take. Both can use your ElevenLabs credits.',
+      'Use BellaDit to plan Episode 1 from my footage. Ask me which folder to use. Draft a story around the original dialogue and show me the script. Guide me through connecting my own ElevenLabs voice clone in Studio. Ask before spending credits on a short preview, then ask separately before full narration. Wait for approval before exporting with chapters and captions.'
+    ],
+    narrator: [
+      'Pick a licensed voice from the ElevenLabs library. No voice sample needed. You approve the preview and full narration separately. Both can use credits.',
+      'Use BellaDit to plan Episode 1 from my footage. Ask me which folder to use. Show me the story and script, then help me choose a licensed ElevenLabs narrator in Studio. Ask before using credits for a preview and again before full narration. Keep the original conversations and wait for approval before exporting with chapters and captions.'
+    ]
+  };
+  const voiceChoices = all('[data-voice]');
+  voiceChoices.forEach(btn => btn.addEventListener('click', () => {
+    voiceChoices.forEach(choice => choice.setAttribute('aria-pressed', String(choice === btn)));
+    [voiceNote.textContent, voicePrompt.textContent] = voiceOptions[btn.dataset.voice];
+    resetCopy(voiceCopy);
+  }));
+  showPrompt.addEventListener('click', () => {
+    voicePrompt.hidden = !voicePrompt.hidden;
+    showPrompt.setAttribute('aria-expanded', String(!voicePrompt.hidden));
+    showPrompt.textContent = voicePrompt.hidden ? 'View prompt' : 'Hide prompt';
+  });
+
   // Real prompts for the three outputs supported by the shared footage index.
   const formats = {
     reels: [$('#route-name').textContent, $('#route-note').textContent, $('#route-prompt').textContent],
@@ -231,8 +264,8 @@
       'Arrange scenes into chapters, keep key conversations together and use cutaways to connect them. Check the outline before building the movie.',
       'Use BellaDit to plan a movie from my trip folder. Put the chapters in travel order, keep the camera sound and show me the outline before you cut.'],
     series: ['Tell the story in your own voice.',
-      'Compare three cuts of an episode. Keep complete conversations, mix narration with location sound and music, then export chapters and subtitles.',
-      'Use BellaDit to plan the next episode from my trip folder. Show me three different openings and story arcs. Leave space for my recorded narration and flag any repeated shots.']
+      'Compare three episode cuts. Record your own lines or choose an ElevenLabs voice. Balance the mix and export chapters and captions.',
+      'Use BellaDit to plan Episode 1 from my trip folder. Show me three openings and story arcs. Draft narration around the original dialogue and show me the voice options in Studio. Ask before recording, spending credits or exporting.']
   };
   all('[data-output]').forEach(btn => btn.addEventListener('click', () => {
     all('[data-output]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
@@ -359,18 +392,26 @@
     sync();
   });
 
+  const copyStates = new WeakMap();
+  function resetCopy(button) {
+    const state = copyStates.get(button);
+    if (!state) return;
+    clearTimeout(state.timer);
+    button.innerHTML = state.label;
+    copyStates.delete(button);
+  }
   async function copy(button, value) {
+    resetCopy(button);
+    const state = {label:button.innerHTML};
+    copyStates.set(button, state);
     try {
       await navigator.clipboard.writeText(value);
-      if (button.dataset.copied) return;
-      button.dataset.copied = 'true';
-      const label = button.innerHTML;
+      if (copyStates.get(button) !== state) return;
       button.innerHTML = icon('check') + ' Copied';
-      setTimeout(() => {
-        button.innerHTML = label;
-        delete button.dataset.copied;
-      }, 2100);
+      state.timer = setTimeout(() => resetCopy(button), 2100);
     } catch {
+      if (copyStates.get(button) !== state) return;
+      copyStates.delete(button);
       window.prompt('Copy the text below', value);
     }
   }
@@ -383,9 +424,8 @@
   const pageSize = 30;
   let rows = [], groups = [], page = 0, pendingExample;
   const normal = value => value.toLowerCase().replace(/[-–—]/g, ' ');
-  const latest = '1.10.0';
-  const status = item => item[9]?.since === latest ? 'New in ' + latest :
-    item[9]?.since ? 'Added in ' + item[9].since : 'Included';
+  const latestTemplateRelease = '1.10.0';
+  const status = item => item[9]?.since ? 'Added in ' + item[9].since : 'Included';
 
   function replayAfterglow(event) {
     wantsPlayback = true;
@@ -543,7 +583,7 @@
         return { item, key:info?.subject ? group + '/' + info.subject : id,
           words:normal([id, title, group, labels[group], shots, tags].flat().join(' ')),
           length:!seconds ? '' : seconds < 10 ? 'short' : seconds <= 15 ? 'medium' : 'long',
-          version:info?.since === latest ? 'new' : info?.since || 'earlier' };
+          version:info?.since === latestTemplateRelease ? 'new' : info?.since || 'earlier' };
       });
       filter();
     } catch {

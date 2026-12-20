@@ -662,3 +662,76 @@ body[data-page=home] :is(section,[id=features],[id=faq],[id=using],[id=plan]){sc
  .plan{padding-inline:14px}
  .cut-options button{font-size:12px;padding-inline:6px}
 }
+
+/* An episode in three stills, with the corresponding Studio voice choices. */
+.episodes{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);grid-template-rows:auto auto;column-gap:6%;align-items:center;padding-block:clamp(58px,6.2vw,96px);border-top:1px solid var(--line)}
+.episode-intro{grid-column:2;align-self:end}
+.episode-intro h2{font-size:clamp(36px,3.85vw,55px)}
+.episode-intro p{margin-top:18px;font-size:clamp(16px,1.3vw,18px);text-wrap:pretty}
+.storyboard{grid-area:1/1/3/2;align-self:center;min-width:0}
+.episode-frame{aspect-ratio:1.68;position:relative;isolation:isolate;overflow:hidden;border-radius:18px;background:#19191c}
+.episode-frame:after{content:"";position:absolute;inset:0;border:1px solid #ffffff26;border-radius:inherit;pointer-events:none}
+.episode-scenes figure,.episode-scenes img,.episode-scenes figure:after{position:absolute;inset:0;margin:0;width:100%;height:100%}
+.episode-scenes img{object-fit:cover}
+.episode-scenes figure:after{content:"";background:linear-gradient(180deg,#06070c94 0,transparent 27%,transparent 41%,#070709e8 100%)}
+.episode-slate,.episode-scenes figcaption{position:absolute;z-index:1;color:#fff}
+.episode-slate{top:8%;left:6%;text-transform:uppercase;font:700 11px/1.2 var(--mono);letter-spacing:.1em;text-shadow:0 1px 7px #111}
+.episode-slate span{color:#ff9a76;margin-inline:6px}
+.episode-scenes figcaption{bottom:10%;left:6%;right:6%;font:700 clamp(23px,2.2vw,34px)/1.16 var(--action);letter-spacing:-.04em;max-width:24ch;text-wrap:balance;text-shadow:0 2px 14px #0009}
+.scene-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.scene-steps button{text-align:left;font:700 14px/1.3 var(--action);border-top:3px solid #ffffff30;padding:14px 0 9px;color:#bfbec3}
+.scene-steps span{font:500 12px var(--mono);margin-right:6px;color:#aaa9af}
+.scene-steps button[aria-pressed=true]{border-color:var(--coral);color:white}
+.scene-steps button[aria-pressed=true] span{color:#ff9579}
+.scene-steps button[aria-pressed=false]:hover{border-color:#fff9;color:white}
+.episode-voice{grid-column:2;align-self:start;margin-top:22px}
+.voice-choices{display:flex;gap:4px;background:#1e1e22;padding:4px;border-radius:12px;width:fit-content;max-width:100%}
+.voice-choices button{color:#d6d5d9;min-height:40px;border-radius:8px;padding:6px clamp(12px,1.1vw,18px);font:700 14px/1.2 var(--action);letter-spacing:-.012em}
+.voice-choices button[aria-pressed=true]{background:#ff7959;color:var(--ink)}
+.voice-choices button[aria-pressed=false]:hover{background:#ffffff10;color:white}
+#voice-note{margin:13px 0 18px;font-size:15px;color:#cdccd2;line-height:1.55;text-wrap:pretty;min-height:4.65em}
+.episode-actions{display:flex;align-items:center;gap:22px}
+.episode-actions .button{min-width:204px}
+.show-prompt{font:700 14px var(--action);color:#ffc0ad;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.show-prompt:hover{color:#fff}
+#voice-prompt{line-height:1.6;margin-top:17px;padding-left:15px;border-left:2px solid var(--coral);font-size:15px;color:#dedde0}
+@media(min-width:941px) and (max-width:1120px){
+ .head nav{gap:1.7vw}
+}
+@media(max-width:1030px){
+ .episodes{grid-template-columns:1fr 1fr;column-gap:4%}
+ .episode-frame{aspect-ratio:1.35}
+ .voice-choices button{font-size:13px;padding-inline:10px}
+}
+@media(max-width:849px){
+ .episodes{display:flex;flex-direction:column;align-items:stretch;gap:24px;padding-block:48px 58px}
+ .episodes>*{width:100%;max-width:610px;align-self:center}
+ .episode-frame{aspect-ratio:16/9}
+ .episode-intro h2{font-size:clamp(33px,8.4vw,44px)}
+ .episode-intro p{margin-top:13px}
+ .scene-steps{margin-top:11px}
+ .scene-steps button{padding-top:11px}
+ .episode-voice{margin:0}
+ .voice-choices{width:100%}
+ .voice-choices button{flex:1 1 auto;padding-inline:5px}
+ .episode-scenes figcaption{font-size:clamp(19px,4.6vw,30px)}
+ #voice-note{min-height:0}
+}
+@media(max-width:545px){
+ .episode-intro p{font-size:15px}
+ .episode-slate{font-size:10px}
+ .episode-frame{border-radius:13px;aspect-ratio:1.53}
+ .scene-steps button{font-size:13px}
+ .scene-steps span{font-size:11px;margin-right:2px}
+ .episode-actions{gap:16px}
+ .episode-actions .button{font-size:14px;padding-inline:13px;min-width:180px}
+ .show-prompt{font-size:13px}
+ .voice-choices button{font-size:12px;min-height:42px;padding-inline:3px}
+}
+@media(max-width:370px){
+ .voice-choices{gap:2px}
+ .voice-choices button{font-size:11px}
+ .episode-actions{gap:10px;flex-wrap:wrap}
+ .scene-steps button{font-size:12px}
+ .scene-steps span{font-size:10px}
+}

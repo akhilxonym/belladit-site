@@ -72,7 +72,19 @@ assert.ok(filmSeconds < special[4]);
 assert.match(html, /id="runtime">00:16\.0</);
 assert.equal(Number(html.match(/id="seek"[^>]*max="([\d.]+)"/)[1]), filmSeconds);
 assert.equal(Number(html.match(/data-look="afterglow-brand"[^>]*data-seconds="([\d.]+)"/)[1]), filmSeconds);
-assert.match(html, /Get BellaDit 1\.10\.0/);
+assert.match(html, /Get BellaDit 1\.11\.0/);
+assert.match(html, /class="edition" href="#episodes"><b>v1\.11\.0<\/b>/);
+assert.doesNotMatch(html, /(?:Get (?:BellaDit|the)|Download the) 1\.10\.0/);
+assert.deepEqual([...html.matchAll(/data-voice="(\w+)"/g)].map(m => m[1]), ['record','clone','narrator']);
+for (const [, id] of html.matchAll(/(?:aria-controls|data-copy)="([^"]+)"/g)) assert.ok(ids.includes(id),id);
+for (const id of ['episodes','voice-prompt','voice-note','city-view','city-rush','city-park']) assert.ok(ids.includes(id),id);
+// The storyboard stills are frames from the existing, approved Studio films.
+for (const look of ['studio','impact','journal']) {
+  const image = 'media/studio/episode-' + look + '.webp';
+  assert.ok(html.includes('src="' + image + '"'), image);
+  assert.equal(fs.readFileSync(image).toString('ascii',8,12), 'WEBP', image);
+  names.push(image);
+}
 assert.doesNotMatch(html, /Preview only|1\.8\.1/);
 for (const [id,title,group,shots,seconds,count,cue,refs,tags,info] of catalog) {
   assert.ok(id && title && categories.has(group) && shots.length, id);
