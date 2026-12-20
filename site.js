@@ -5,9 +5,37 @@
   const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
   const text = value => String(value).replace(/[&<>"']/g, c =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
-  const india = window.BELLADIT_IN;
-  all('[data-price]').forEach(el => el.textContent = india ? '₹2,499' : '$29');
-  $('#payments').textContent = india ? '· UPI or card' : '';
+  if (window.belladitPrice) {
+    const labels = all('[data-price]');
+    const offers = all('.holiday');
+    const timers = all('.holiday [role="timer"]');
+    const pad = n => String(n).padStart(2, '0');
+    let timer, displayedPrice;
+    function refreshPrice() {
+      clearTimeout(timer);
+      const { currency, value, remaining } = window.belladitPrice();
+      if (displayedPrice !== value) {
+        const india = currency === 'INR';
+        labels.forEach(el => el.textContent = india ? '₹' + value.toLocaleString('en-IN') : '$' + value);
+        $('#payments').textContent = india ? '· UPI or card' : '';
+        offers.forEach(el => el.hidden = !remaining);
+        displayedPrice = value;
+      }
+      if (!remaining) return;
+      const s = Math.ceil(remaining / 1000);
+      const clock = Math.floor(s / 86400) + 'd ' + pad(Math.floor(s / 3600) % 24) + 'h ' +
+        pad(Math.floor(s / 60) % 60) + 'm ' + pad(s % 60) + 's';
+      timers.forEach(el => el.textContent = clock);
+      // Recompute from the fixed cutoff after sleep or background tab throttling.
+      if (!document.hidden) timer = setTimeout(refreshPrice, remaining % 1000 || 1000);
+    }
+    refreshPrice();
+    if (window.BELLADIT_IN) {
+      window.addEventListener('pageshow', refreshPrice);
+      document.addEventListener('visibilitychange', refreshPrice);
+      $('#checkout').addEventListener('click', refreshPrice, {capture:true});
+    }
+  }
 
   const checkout = $('#checkout');
   const checkoutLabel = checkout.querySelector('span');

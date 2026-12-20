@@ -8,14 +8,7 @@
     return;
   }
 
-  // India is decided on the device from its time zone (?region=in or ?region=intl overrides it for testing).
-  var tz = "";
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
-  var forced = (location.search.match(/[?&]region=(in|intl)\b/) || [])[1];
-  window.BELLADIT_IN = forced ? forced === "in" : /^Asia\/(Kolkata|Calcutta)$/.test(tz);
-
   var PIXEL_ID = "4282845905182531";
-  var PRICE = window.BELLADIT_IN ? { value: 2499, currency: "INR" } : { value: 29, currency: "USD" };
   window.belladitTrack = function () {};
   if (!PIXEL_ID) return;
 
@@ -28,7 +21,9 @@
   fbq("track", "PageView");
 
   window.belladitTrack = function (event, extra, opts) {
-    fbq("track", event, Object.assign({ content_name: "Belladit", content_type: "product" }, PRICE, extra || {}), opts || {});
+    const price = window.belladitPrice?.();
+    const amount = price && { value: price.value, currency: price.currency };
+    fbq("track", event, Object.assign({ content_name: "Belladit", content_type: "product" }, amount, extra || {}), opts || {});
   };
 
   document.addEventListener("DOMContentLoaded", function () {

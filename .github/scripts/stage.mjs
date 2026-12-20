@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const html = fs.readFileSync('index.html','utf8');
 const names = ['index.html','privacy.html','terms.html','thanks.html','_redirects','site.css','site.js',
-  'pixel.js','templates.json','mark.svg','logo.svg','icon96.png','apple-touch-icon.png'];
+  'pricing.js','pixel.js','templates.json','mark.svg','logo.svg','icon96.png','apple-touch-icon.png'];
 // Each Studio edit has a poster and a matching timeline strip.
 const studio = {
   "afterglow-brand": "1af2bb8d292c14766f4e5aab6fb379a5e3e214d08b5386968ea80c99c3fa7921",
