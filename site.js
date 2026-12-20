@@ -87,9 +87,9 @@
   let wantsPlayback = autoplayAllowed();
   sample.muted = queued.muted = true;
 
-  const isAfterglow = () => styles[styleIndex].dataset.look === 'afterglow';
+  const isAfterglow = () => styles[styleIndex].dataset.look === 'afterglow-brand';
   const runTime = () => Number(styles[styleIndex].dataset.seconds || 6);
-  const editName = () => isAfterglow() ? 'Afterglow' : styles[styleIndex].textContent;
+  const editName = () => isAfterglow() ? 'Afterglow brand film' : styles[styleIndex].textContent;
   function timecode(time) {
     const tenths = Math.floor(time * 10);
     const pad = n => String(n).padStart(2, '0');
@@ -112,7 +112,7 @@
     const active = !sample.paused && !sample.ended;
     const action = active ? 'Pause' : 'Play';
     canvas.setAttribute('aria-label', action + ' ' + editName() + ' preview');
-    play.setAttribute('aria-label', action + ' silent ' + editName() + ' edit');
+    play.setAttribute('aria-label', action + ' silent ' + editName());
     play.innerHTML = icon(active ? 'pause' : 'play');
     if (active) tick();
   }
@@ -159,14 +159,13 @@
     $('.titletrack span').textContent = selected.dataset.title;
     $('#track-look').textContent = isAfterglow() ? 'Marvel Special' : editName();
     $('.demo-label').textContent = isAfterglow() ? 'Marvel Special' : 'New York series';
-    $('#demo-name').textContent = isAfterglow() ? 'Afterglow' : 'New York';
-    $('#ratio').textContent = isAfterglow() ? '16:7' : '16:9';
+    $('#demo-name').textContent = isAfterglow() ? 'Brand cut' : 'New York';
     seek.max = runTime();
-    seek.setAttribute('aria-label', 'Scrub the ' + editName() + ' edit');
+    seek.setAttribute('aria-label', 'Scrub the ' + editName());
     $('#runtime').textContent = timecode(runTime());
     sampleStatus.textContent = '';
     // Show the designed title when a paused visitor compares styles.
-    sample.currentTime = wantsPlayback ? 0 : (isAfterglow() ? 29.6 : 0.75);
+    sample.currentTime = wantsPlayback ? 0 : (isAfterglow() ? 14.7 : 0.75);
     draw();
     reflectPlayback();
     syncSample();
@@ -412,7 +411,7 @@
     const [id, title, group, shots, seconds, , cue, ref, , info] = item;
     const special = id === 'marvel-afterglow';
     const options = special ?
-      '<button type="button" id="replay-special">' + icon('play') + ' Watch widescreen demo</button>' +
+      '<button type="button" id="replay-special">' + icon('play') + ' Watch the 16s brand film</button>' +
       '<div class="special-options"><label>3D title<input id="special-title" type="text" required pattern="[A-Za-z0-9]{2,12}" ' +
       'title="Use 2–12 letters (A–Z) or numbers" value="BELLADIT" spellcheck="false" autocomplete="off"></label>' +
       '<label>Format<select id="special-format"><option value="cinema">Cinema · 16:7</option>' +
