@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const html = fs.readFileSync('index.html','utf8');
-const names = ['index.html','privacy.html','terms.html','thanks.html','_redirects','site.css','site.js',
+const names = ['index.html','privacy.html','terms.html','thanks.html','trial.html','_redirects','site.css','site.js',
   'pricing.js','pixel.js','templates.json','mark.svg','logo.svg','icon96.png','apple-touch-icon.png'];
 // Each Studio edit has a poster and a matching timeline strip.
 const studio = {
@@ -55,6 +55,12 @@ assert.equal((html.match(/data-demo=/g)||[]).length,3);
 assert.equal((html.match(/class="reel"/g)||[]).length,Object.keys(videos).length);
 assert.match(html,/https:\/\/buy\.polar\.sh\//);
 assert.match(html,/id="activation"/);
+// The trial must have its own checkout, or a "free" button would open the paid one.
+const trial = fs.readFileSync('pricing.js','utf8').match(/belladitTrial = '([^']*)'/)[1];
+if (trial) {
+  assert.match(trial,/^https:\/\/buy\.polar\.sh\/polar_cl_\w+$/);
+  assert.ok(!html.includes(trial),'Use the checkout link of the free trial product');
+}
 const catalog = JSON.parse(fs.readFileSync('templates.json'));
 const categoryMenu = html.match(/id="category">([\s\S]*?)<\/select>/)[1];
 const categories = new Set([...categoryMenu.matchAll(/<option value="([^"]+)"/g)].map(m => m[1]));
@@ -72,9 +78,9 @@ assert.ok(filmSeconds < special[4]);
 assert.match(html, /id="runtime">00:16\.0</);
 assert.equal(Number(html.match(/id="seek"[^>]*max="([\d.]+)"/)[1]), filmSeconds);
 assert.equal(Number(html.match(/data-look="afterglow-brand"[^>]*data-seconds="([\d.]+)"/)[1]), filmSeconds);
-assert.match(html, /Get BellaDit 1\.11\.0/);
-assert.match(html, /class="edition" href="#episodes"><b>v1\.11\.0<\/b>/);
-assert.doesNotMatch(html, /(?:Get (?:BellaDit|the)|Download the) 1\.10\.0/);
+assert.match(html, /Get BellaDit 1\.12\.0/);
+assert.match(html, /class="edition" href="#episodes"><b>v1\.12\.0<\/b>/);
+assert.doesNotMatch(html, /(?:Get (?:BellaDit|the)|Download the) 1\.1[01]\.0/);
 assert.deepEqual([...html.matchAll(/data-voice="(\w+)"/g)].map(m => m[1]), ['record','clone','narrator']);
 for (const [, id] of html.matchAll(/(?:aria-controls|data-copy)="([^"]+)"/g)) assert.ok(ids.includes(id),id);
 for (const id of ['episodes','voice-prompt','voice-note','city-view','city-rush','city-park']) assert.ok(ids.includes(id),id);

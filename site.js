@@ -5,6 +5,10 @@
   const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
   const text = value => String(value).replace(/[&<>"']/g, c =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
+  if (window.belladitTrial) {
+    all('[data-trial-link]').forEach(link => link.href = window.belladitTrial);
+    all('[data-trial]').forEach(el => el.hidden = false);
+  }
   if (window.belladitPrice) {
     const labels = all('[data-price]');
     const offers = all('.holiday');

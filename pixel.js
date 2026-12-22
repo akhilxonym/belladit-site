@@ -1,4 +1,4 @@
-// Meta Pixel for Belladit: measures ad results (page views, checkout starts, purchases).
+// Meta Pixel for Belladit: measures ad results (page views, checkout starts, purchases, free trials).
 // Set PIXEL_ID to the ID from Meta Events Manager; while it is empty nothing loads.
 (function () {
   // Forward old homepage links before counting the visit. Keep existing Polar returns intact.
@@ -10,7 +10,8 @@
 
   var PIXEL_ID = "4282845905182531";
   window.belladitTrack = function () {};
-  if (!PIXEL_ID) return;
+  // Count visits to the real website only, not previews on a computer.
+  if (!PIXEL_ID || !/(^|\.)belladit\.com$/.test(location.hostname)) return;
 
   !function (f, b, e, v, n, t, s) {
     if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
@@ -29,15 +30,17 @@
   document.addEventListener("DOMContentLoaded", function () {
     var page = document.body.dataset.page;
     if (page === "home") belladitTrack("ViewContent");
-    document.querySelectorAll('a[href^="https://buy.polar.sh/"]').forEach(function (a) {
+    document.querySelectorAll('a[href^="https://buy.polar.sh/"]:not([data-trial-link])').forEach(function (a) {
       a.addEventListener("click", function () { belladitTrack("InitiateCheckout"); });
     });
-    if (page === "thanks") {
+    // A free trial must never be reported to Meta as a sale.
+    var done = page === "thanks" ? ["Purchase", {}] : page === "trial" ? ["StartTrial", { value: 0 }] : null;
+    if (done) {
       var id = new URLSearchParams(location.search).get("checkout_id") || "";
       var key = "belladit_purchase_" + id;
       // count each checkout once, even if the page is reloaded
       if (id && !localStorage.getItem(key)) {
-        belladitTrack("Purchase", {}, { eventID: id });
+        belladitTrack(done[0], done[1], { eventID: id });
         localStorage.setItem(key, "1");
       }
     }

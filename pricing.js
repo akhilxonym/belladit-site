@@ -7,6 +7,9 @@
   var forced = (location.search.match(/[?&]region=(in|intl)\b/) || [])[1];
   window.BELLADIT_IN = forced ? forced === "in" : /^Asia\/(Kolkata|Calcutta)$/.test(tz);
 
+  // Checkout link of the free trial product in Polar. While it is empty, the site offers no trial.
+  window.belladitTrial = 'https://buy.polar.sh/polar_cl_wEXveUyFb75kPRJ5O5Kdv8ndsqqHhPS05Yy594I44KT';
+
   const end = Date.parse('2026-12-26T00:00:00+05:30');
   window.belladitPrice = (now = Date.now()) => {
     if (!window.BELLADIT_IN) return { currency: 'USD', value: 29, remaining: 0 };
