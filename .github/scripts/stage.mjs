@@ -69,7 +69,7 @@ assert.equal(new Set(catalog.map(row => row[0])).size, catalog.length, 'Duplicat
 assert.equal(catalog.filter(row => row[9]?.since === '1.9.0').length, 2725);
 assert.equal(catalog.filter(row => row[9]?.since === '1.10.0').length, 1);
 const special = catalog[0];
-assert.equal(special[0], 'marvel-afterglow');
+assert.equal(special[0], 'afterglow');
 assert.equal(special[3].length, 8);
 assert.equal(special[4], 34.8);
 // The website brand film is shorter than the full Afterglow template.
@@ -107,6 +107,9 @@ for (const file of names.filter(p => p.endsWith('.html'))) {
 }
 for (const name of names) {
   assert.ok(fs.lstatSync(name).isFile() && fs.statSync(name).size>0,name);
+  // Never sell BellaDit with Marvel's name. A template list exported from the app would bring it back.
+  const words = /\.(html|css|js|json|svg)$/.test(name) ? name+fs.readFileSync(name,'utf8') : name;
+  assert.ok(!/marvel/i.test(words),name+' uses the name Marvel');
   if (name.includes('/')) assert.ok(!fs.lstatSync(name.split('/')[0]).isSymbolicLink());
 }
 fs.mkdirSync('public');

@@ -130,7 +130,6 @@ dialog[open]{display:grid;grid-template-columns:45% 55%;align-items:center}
 .special-options input,.special-options select{height:42px;border:1px solid var(--line);border-radius:9px;padding:0 10px;color:var(--ink);background:#faf9f7;font:400 16px Inter,Arial,sans-serif}
 .special-options input{width:14ch;text-transform:uppercase}
 @media(max-width:480px){
- .special-subtitle{display:block;font-size:0}
  .special-options{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
  .special-options label{min-width:0}
  .special-options input{width:100%;min-width:0}

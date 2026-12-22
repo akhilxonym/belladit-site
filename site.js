@@ -189,8 +189,8 @@
     styles.forEach(b => b.setAttribute('aria-pressed', String(b === selected)));
     $('.filmstripe').style.backgroundImage = 'url("' + asset(index) + '-strip.jpg")';
     $('.titletrack span').textContent = selected.dataset.title;
-    $('#track-look').textContent = isAfterglow() ? 'Marvel Special' : editName();
-    $('.demo-label').textContent = isAfterglow() ? 'Marvel Special' : 'New York series';
+    $('#track-look').textContent = selected.textContent;
+    $('.demo-label').textContent = isAfterglow() ? 'Afterglow' : 'New York series';
     $('#demo-name').textContent = isAfterglow() ? 'Brand cut' : 'New York';
     seek.max = runTime();
     seek.setAttribute('aria-label', 'Scrub the ' + editName());
@@ -468,10 +468,10 @@
   function specialPrompt(item) {
     const title = $('#special-title').value.toUpperCase();
     const format = $('#special-format').value;
-    return 'Use BellaDit’s “' + item[1] + '” template (' + item[0] + ') with [my footage folder]. ' +
+    return 'Use BellaDit’s “' + item[1] + '” template with [my footage folder]. ' +
       'Make a ' + item[4] + '-second ' + format + ' opening with “' + title + '” as the final 3D title. ' +
       'Choose eight distinct shots in this order — ' + item[3].join(', ') + '. ' +
-      'Ask me for missing shots. Use marvel_afterglow to check the selection and framing. ' +
+      'Ask me for missing shots. Check the selection and framing before you render. ' +
       'Match the reflection to the sunglasses and the portrait to the billboard. ' +
       'Show me a preview with no narration. Wait for my approval before rendering the master and exporting.';
   }
@@ -481,7 +481,7 @@
     const item = groupRows[variant];
     for (const btn of choices.children) btn.setAttribute('aria-pressed', String(Number(btn.dataset.index) === index));
     const [id, title, group, shots, seconds, , cue, ref, , info] = item;
-    const special = id === 'marvel-afterglow';
+    const special = id === 'afterglow';
     const options = special ?
       '<button type="button" id="replay-special">' + icon('play') + ' Watch the 16s brand film</button>' +
       '<div class="special-options"><label>3D title<input id="special-title" type="text" required pattern="[A-Za-z0-9]{2,12}" ' +
@@ -506,8 +506,7 @@
       '<div class="cut-options" role="group" aria-label="Compare cuts">' + groupRows.map((row, i) =>
         '<button data-variant="' + i + '" aria-pressed="' + (i === variant) + '">' + text(row[9].format) +
         ' <small>' + row[4] + 's</small></button>').join('') + '</div>' : '';
-    const heading = special ? text(title).replace(' · ', '<span class="special-subtitle"> · </span>') :
-      text(compare ? info.subject : title);
+    const heading = text(compare ? info.subject : title);
     plan.innerHTML = '<div class="meta">' + text(labels[group]) + timing + '<span>' + status(item) + '</span></div><h3>' +
       heading + '</h3>' + compare + options + '<h4>What to shoot</h4>' + list + moment + credit +
       '<div class="plan-actions"><button class="button" id="brief">' + icon('copy') + ' Copy Claude prompt</button>' +
@@ -594,7 +593,7 @@
   }
   $('#afterglow-link').addEventListener('click', () => {
     resetFilters();
-    pendingExample = 'marvel-afterglow';
+    pendingExample = 'afterglow';
     if (rows.length) filter();
   });
   $('#match').addEventListener('click', () => {
@@ -607,7 +606,7 @@
   });
   async function load() {
     try {
-      const response = await fetch('templates.json?v=1100.1');
+      const response = await fetch('templates.json?v=1120.1');
       if (!response.ok) throw Error('Catalog unavailable');
       const catalog = await response.json();
       rows = catalog.map(item => {
