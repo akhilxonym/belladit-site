@@ -78,10 +78,10 @@ assert.ok(filmSeconds < special[4]);
 assert.match(html, /id="runtime">00:16\.0</);
 assert.equal(Number(html.match(/id="seek"[^>]*max="([\d.]+)"/)[1]), filmSeconds);
 assert.equal(Number(html.match(/data-look="afterglow-brand"[^>]*data-seconds="([\d.]+)"/)[1]), filmSeconds);
-assert.match(html, /Get BellaDit 1\.12\.0/);
-assert.match(html, /class="edition" href="#episodes"><b>v1\.12\.0<\/b>/);
-assert.doesNotMatch(html, /(?:Get (?:BellaDit|the)|Download the) 1\.1[01]\.0/);
-assert.deepEqual([...html.matchAll(/data-voice="(\w+)"/g)].map(m => m[1]), ['record','clone','narrator']);
+assert.match(html, /Get BellaDit 2\.0\.0/);
+assert.match(html, /class="edition" href="#episodes"><b>v2\.0\.0<\/b>/);
+assert.doesNotMatch(html, /(?:Get (?:BellaDit|the)|Download the) 1\./);
+assert.deepEqual([...html.matchAll(/data-voice="(\w+)"/g)].map(m => m[1]), ['record','original','music']);
 for (const [, id] of html.matchAll(/(?:aria-controls|data-copy)="([^"]+)"/g)) assert.ok(ids.includes(id),id);
 for (const id of ['episodes','voice-prompt','voice-note','city-view','city-rush','city-park']) assert.ok(ids.includes(id),id);
 // The storyboard stills are frames from the existing, approved Studio films.
@@ -110,6 +110,9 @@ for (const name of names) {
   // Never sell BellaDit with Marvel's name. A template list exported from the app would bring it back.
   const words = /\.(html|css|js|json|svg)$/.test(name) ? name+fs.readFileSync(name,'utf8') : name;
   assert.ok(!/marvel/i.test(words),name+' uses the name Marvel');
+  // Never offer voice cloning or AI voices. Polar, which sells BellaDit, does not allow voice cloning.
+  const offer = words.replaceAll('cloneNode','').match(/\bclon(e|ed|es|ing)\b|eleven\s?labs|\bAI narrat\w+|\bvoice id\b/i);
+  assert.ok(!offer,name+' mentions '+offer?.[0]);
   if (name.includes('/')) assert.ok(!fs.lstatSync(name.split('/')[0]).isSymbolicLink());
 }
 fs.mkdirSync('public');

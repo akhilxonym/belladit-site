@@ -268,13 +268,13 @@
   const voiceCopy = $('[data-copy="voice-prompt"]'), showPrompt = $('.show-prompt');
   const voiceOptions = {
     record: [voiceNote.textContent, voicePrompt.textContent],
-    clone: [
-      'Studio guides you through cloning your voice in ElevenLabs. Approve a preview of up to 10 seconds before the full take. Both can use your ElevenLabs credits.',
-      'Use BellaDit to plan Episode 1 from my footage. Ask me which folder to use. Draft a story around the original dialogue and show me the script. Guide me through connecting my own ElevenLabs voice clone in Studio. Ask before spending credits on a short preview, then ask separately before full narration. Wait for approval before exporting with chapters and captions.'
+    original: [
+      'Let the footage speak. BellaDit keeps the conversations and street sounds you approve. No new voiceover.',
+      'Use BellaDit to plan Episode 1 from my footage. Ask me which folder to use. Build the story from the original conversations and location sound, with no new narration. Show me which moments you would keep. Wait for my approval before exporting with chapters and captions.'
     ],
-    narrator: [
-      'Pick a licensed voice from the ElevenLabs library. No voice sample needed. You approve the preview and full narration separately. Both can use credits.',
-      'Use BellaDit to plan Episode 1 from my footage. Ask me which folder to use. Show me the story and script, then help me choose a licensed ElevenLabs narrator in Studio. Ask before using credits for a preview and again before full narration. Keep the original conversations and wait for approval before exporting with chapters and captions.'
+    music: [
+      'No talking. Cut your story to a track you have permission to use. BellaDit mutes the camera sound in this mix.',
+      'Use BellaDit to plan Episode 1 from my footage. Ask me which folder and which music track to use. Tell the story with pictures, titles and music only. Show me the cut and wait for my approval before exporting with chapters.'
     ]
   };
   const voiceChoices = all('[data-voice]');
@@ -296,8 +296,8 @@
       'Arrange scenes into chapters, keep key conversations together and use cutaways to connect them. Check the outline before building the movie.',
       'Use BellaDit to plan a movie from my trip folder. Put the chapters in travel order, keep the camera sound and show me the outline before you cut.'],
     series: ['Tell the story in your own voice.',
-      'Compare three episode cuts. Record your own lines or choose an ElevenLabs voice. Balance the mix and export chapters and captions.',
-      'Use BellaDit to plan Episode 1 from my trip folder. Show me three openings and story arcs. Draft narration around the original dialogue and show me the voice options in Studio. Ask before recording, spending credits or exporting.']
+      'Compare three episode cuts. Record your own lines, balance the mix and export chapters and captions.',
+      'Use BellaDit to plan Episode 1 from my trip folder. Show me three openings and story arcs. Draft narration around the original dialogue and show me the voice options in Studio. Ask before recording or exporting.']
   };
   all('[data-output]').forEach(btn => btn.addEventListener('click', () => {
     all('[data-output]').forEach(b => b.setAttribute('aria-pressed', String(b === btn)));
