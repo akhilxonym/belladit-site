@@ -179,11 +179,14 @@ dialog[open]{display:grid;grid-template-columns:45% 55%;align-items:center}
 .availability strong,.availability a{color:var(--white)}
 .order .guarantee{font-size:14px;margin:18px 0 0;color:#cecbca;text-wrap:pretty}
 .guarantee strong,.guarantee a{color:var(--white)}
-.try a:not(.button){color:#ff997c;font-weight:700;white-space:nowrap}
-.lead .try{font-size:15px;margin-top:16px;text-wrap:balance}
+/* pricing.js sets has-trial while the free trial is on offer. */
+html:not(.has-trial) [data-trial],.has-trial [data-no-trial]{display:none!important}
+.on-phone,[data-gst]:empty{display:none}
+.price [data-gst]:not(:empty)+small{flex-basis:100%}
+.lead .try{font-size:15px;margin-top:16px;color:#e6e3dd;text-wrap:balance}
 .order .try{margin-top:22px;text-align:center}
 .order .try .button{width:100%}
-.order .try small{display:block;margin-top:10px;font-size:13px;color:#b5b3b4}
+.order .try small{display:block;margin-top:10px;font-size:13px;color:#b5b3b4;text-wrap:balance}
 .order .receipt{font-size:14px;text-align:center;margin:18px auto 0;max-width:40ch;color:#bbb9bf;text-wrap:balance}
 .compatibility{border:0;border-top:1px solid var(--line);margin-top:24px;max-width:415px}
 .compatibility summary{font:700 16px/1.35 var(--action);letter-spacing:-.01em;padding:16px 0 4px;gap:14px}
@@ -419,6 +422,7 @@ body[data-page=home] :is(section,[id=features],[id=faq],[id=using],[id=plan]){sc
 .lead .primary [data-price]{border-left:1px solid #27130e55;padding-left:10px}
 .lead .button.outline .icon{width:15px}
 .lead .terms{font-size:14px;margin-top:15px;color:#c3bfc3;text-wrap:pretty}
+.terms :is(a,span){white-space:nowrap}
 .systems{margin-top:22px;color:#99989e;font-size:13px;display:flex;align-items:center;gap:8px}
 .systems svg.icon{width:16px;height:16px}
 .systems svg+svg{margin-left:9px;width:14px;height:14px}
@@ -548,9 +552,12 @@ body[data-page=home] :is(section,[id=features],[id=faq],[id=using],[id=plan]){sc
  .lead .outline{padding-inline:15px;border:1px solid #ffffff40;gap:7px}
  .lead .button{min-height:48px;font-size:15px}
  .lead .button.primary{padding-inline:16px}
- .lead .terms{margin-top:12px;font-size:12px}
+ .lead .try{font-size:13px;margin-top:13px}
+ .on-phone{display:block;margin-top:5px;font-size:12px;text-wrap:balance}
+ .lead .terms{margin-top:12px;font-size:12px;text-wrap:balance}
  .systems{justify-content:center;margin-top:8px;font-size:12px;gap:5px}
  .systems svg.icon{width:13px;height:13px}
+ .has-trial .systems{display:none}
  .edition{margin-bottom:18px}
  .desk{width:min(100%,530px)}
  .monitor-head{height:39px;font-size:12px;gap:6px}

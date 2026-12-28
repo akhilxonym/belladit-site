@@ -5,10 +5,7 @@
   const icon = name => '<svg class="icon" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
   const text = value => String(value).replace(/[&<>"']/g, c =>
     ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
-  if (window.belladitTrial) {
-    all('[data-trial-link]').forEach(link => link.href = window.belladitTrial);
-    all('[data-trial]').forEach(el => el.hidden = false);
-  }
+  if (window.belladitTrial) all('[data-trial-link]').forEach(link => link.href = window.belladitTrial);
   if (window.belladitPrice) {
     const labels = all('[data-price]');
     const offers = all('.holiday');
@@ -17,10 +14,15 @@
     let timer, displayedPrice;
     function refreshPrice() {
       clearTimeout(timer);
-      const { currency, value, remaining } = window.belladitPrice();
+      const { currency, value, remaining, gst } = window.belladitPrice();
       if (displayedPrice !== value) {
         const india = currency === 'INR';
         labels.forEach(el => el.textContent = india ? '₹' + value.toLocaleString('en-IN') : '$' + value);
+        if (gst) {
+          all('[data-gst]').forEach(el => el.textContent = ' + ' + gst + '% GST');
+          $('#total').textContent = '₹' + (value * (100 + gst) / 100).toLocaleString('en-IN',
+            {minimumFractionDigits:2, maximumFractionDigits:2}) + ' in total, ';
+        }
         $('#payments').textContent = india ? '· UPI or card' : '';
         offers.forEach(el => el.hidden = !remaining);
         displayedPrice = value;
