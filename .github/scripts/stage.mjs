@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 const html = fs.readFileSync('index.html','utf8');
-const names = ['index.html','privacy.html','terms.html','thanks.html','trial.html','_redirects','site.css','site.js',
+const names = ['index.html','privacy.html','terms.html','thanks.html','trial.html','youtube.html','_redirects','site.css','site.js',
   'pricing.js','pixel.js','templates.json','mark.svg','logo.svg','icon96.png','apple-touch-icon.png'];
 // Each Studio edit has a poster and a matching timeline strip.
 const studio = {
@@ -37,6 +37,14 @@ for (const [name, digest] of Object.entries(videos)) {
   assert.equal(createHash('sha256').update(fs.readFileSync(path)).digest('hex'),digest,path);
   names.push(path,path.replace(/\.mp4$/,'.jpg'));
 }
+// The landing page for the YouTube ad plays one silent preview and three of the Reels above.
+const landing = fs.readFileSync('youtube.html','utf8'), preview = 'media/youtube/nyc-day-2';
+assert.equal(createHash('sha256').update(fs.readFileSync(preview+'.mp4')).digest('hex'),'8ef1617acd186b28c6301b7693c21c42c3ec829e981c8ad9fec6bda9d47c94a1',preview);
+names.push(preview+'.mp4',preview+'.jpg');
+for (const [, file] of landing.matchAll(/(?:src|poster|href)="((?:media|fonts)\/[^"]+)"/g)) assert.ok(names.includes(file) || file.startsWith('fonts/'),file);
+const landingIds = [...landing.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]);
+assert.equal(landingIds.length, new Set(landingIds).size, 'Duplicate id in youtube.html');
+assert.ok((landing.match(/data-trial-link/g)||[]).length >= 4 && !landing.includes('buy.polar.sh/polar'), 'youtube.html must take the trial link from pricing.js');
 for (const name of fs.readdirSync('fonts')) {
   assert.match(name, /^[\w.-]+(?:\.woff2?|-LICENSE\.txt)$/i);
   names.push('fonts/'+name);

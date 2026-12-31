@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Make the YouTube video from your trip | BellaDit</title>
+<meta name="description" content="Give Claude your trip folder. BellaDit picks the best moments and builds a full YouTube video with chapters and captions. Your first three videos are free.">
+<meta name="theme-color" content="#0d0d0f"><link rel="canonical" href="https://belladit.com/youtube">
+<meta property="og:title" content="You filmed the whole trip. Make the YouTube video."><meta property="og:url" content="https://belladit.com/youtube"><meta property="og:type" content="website">
+<meta property="og:description" content="Give Claude the folder. BellaDit builds a full video with chapters and captions. Your first three videos are free.">
+<meta property="og:image" content="https://belladit.com/media/youtube/nyc-day-2.jpg"><meta property="og:image:alt" content="The Manhattan skyline from the ferry in NYC Day 2"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="media/youtube/nyc-day-2.jpg"><link rel="preload" href="fonts/Inter_700Bold.woff" as="font" type="font/woff" crossorigin>
+<link rel="preconnect" href="https://buy.polar.sh">
+<link rel="stylesheet" href="site.css?v=20261228.2">
+<script src="pricing.js?v=20261228.2"></script><script src="pixel.js?v=20261228.2"></script>
+<style>
+.head .button{color:#100d0c}
+@media(min-width:1121px){.hero.wrap{width:min(88%,1260px)}}
+.for{display:inline-flex;align-items:center;gap:9px;margin-bottom:24px;padding:8px 16px 8px 12px;border-radius:99px;background:var(--coral);color:#100d0c;font:700 14px/1.3 var(--action)}
+.for .icon{width:15px;height:15px}
+.lead h1{font-size:clamp(50px,5.1vw,78px);text-wrap:balance}
+.lead h1 em{display:block;text-wrap:balance}
+.lead .needs{display:flex;align-items:center;gap:9px;margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:#c3bfc3}
+.needs .icon{width:18px;color:var(--coral)}
+.film{position:relative;display:block;width:calc(100% - 2*var(--pad));margin:auto;aspect-ratio:16/9;border-radius:7px;overflow:hidden;background:#0c1015}
+.film video{width:100%;height:100%;object-fit:cover;display:block}
+.length{display:flex;align-items:baseline;gap:10px;padding:14px var(--pad) 10px;font-variant-numeric:tabular-nums}
+.length b{font:700 clamp(30px,3vw,44px)/1 Inter,Arial,sans-serif;letter-spacing:-.05em}
+.length b i{font-style:normal;color:var(--coral)}
+.length span{font-size:14px;color:#bab9c1}
+.length button{margin-left:auto;width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid #ffffff40;align-self:center}
+.length button .icon{width:17px;height:17px}
+.bar{position:relative;display:flex;gap:3px;height:9px;margin:0 var(--pad)}
+.bar i{background:#ffffff30;border-radius:2px}.bar i.on{background:var(--coral)}
+.bar u{position:absolute;top:-4px;bottom:-4px;width:2px;margin-left:-1px;background:#fff;text-decoration:none}
+.chapters{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:12px var(--pad) 15px}
+.chapters button{padding:9px 5px;border-radius:9px;font:700 13px/1.25 var(--action);color:#c7c5c9;text-align:left;display:flex;flex-direction:column;gap:4px;letter-spacing:-.01em}
+.chapters b{font:500 11px/1 var(--mono);color:#ff9676}
+.chapters button[aria-pressed=true]{background:#fff1e9;color:#27201e}.chapters button[aria-pressed=true] b{color:#a52b0c}
+.chapters button[aria-pressed=false]:hover{background:#ffffff13;color:#fff}
+.proof{margin-top:16px;font-size:14px;color:#c2bcc1;text-align:center;text-wrap:balance}
+.proof a{color:#ff9676;white-space:nowrap}
+.how{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:clamp(26px,3.6vw,56px);margin-top:44px}
+.how h3{margin-bottom:10px;color:var(--ink)}
+.how>div{border-top:2px solid var(--ink);padding-top:20px}
+.how p{font-size:17px}
+.ask{margin-top:18px;padding:20px;border-radius:18px;background:#fff;box-shadow:0 14px 36px #51453a14}
+.ask p{color:var(--ink);font-size:16px;line-height:1.5}
+.ask button{display:inline-flex;align-items:center;gap:8px;margin-top:14px;min-height:44px;padding:0 18px;border-radius:99px;background:var(--ink);color:#fff;font:700 14px var(--action)}
+.ask .icon{width:16px}
+.too{display:grid;grid-template-columns:.8fr 1.2fr;gap:6%;align-items:center}
+.too p{margin-top:18px;font-size:18px;max-width:34ch}
+.phones{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(10px,1.5vw,20px)}
+.phones figure{margin:0}.phones .phone:after{display:none}.phones .phone video{object-fit:cover}
+.phones figcaption{margin-top:10px;font-size:14px;color:var(--stone)}
+.check{border-top:1px solid var(--line)}
+.check .list{display:grid;gap:0}
+.check .list>div{display:grid;grid-template-columns:32px 1fr;gap:12px;padding:20px 0;border-bottom:1px solid var(--line)}
+.check .list .icon{width:24px;height:24px;color:var(--coral)}
+.check .list h3{font-size:20px}.check .list p{font-size:16px;margin-top:5px}.check .list a{color:#fff}
+.send{margin-top:26px;font-size:15px;color:#d5d3d1}
+.send div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.send :is(a,button){display:inline-flex;align-items:center;min-height:44px;padding:0 17px;border:1px solid #ffffff40;border-radius:99px;font:700 14px var(--action);text-decoration:none}
+.final{margin-block:0 clamp(60px,7vw,110px);padding:clamp(40px,6vw,84px) 6%;border-radius:28px;background:var(--coral);color:#100d0c;text-align:center}
+.final h2{font-size:clamp(42px,6vw,88px)}.final p{color:#2b120a;margin-top:16px;font-size:17px;text-wrap:balance}
+.final .button{display:inline-flex;background:#100d0c;color:#fff;margin-top:28px;font-size:18px;min-height:60px;padding-inline:30px}
+.final .button:hover{background:#2a1e1a}
+.sticky{display:none}
+@media(max-width:940px){.how{grid-template-columns:1fr;gap:30px;margin-top:32px}.lead h1{font-size:6vw}}
+@media(max-width:760px){
+ .hero{padding-bottom:56px}
+ .for{margin-bottom:16px;font-size:13px}
+ .lead h1{font-size:clamp(39px,11.6vw,66px);line-height:1}
+ .lead .actions .button{width:100%;min-height:56px;font-size:18px}
+ .lead .button.primary .icon{display:inline-block;width:18px}
+ .lead .try{font-size:14px}
+ .on-phone{font-size:14px}
+ .lead .needs{justify-content:center;text-align:left;font-size:14px;margin-top:14px;padding-top:14px}
+ .chapters{gap:2px;padding-inline:7px}.chapters button{padding:8px 5px;font-size:12px}
+ .length b{font-size:34px}
+ .too{grid-template-columns:1fr;gap:28px}
+ .sticky{display:block;position:fixed;z-index:12;left:0;right:0;bottom:0;padding:10px 5.5% calc(10px + env(safe-area-inset-bottom));background:#0d0d0ff2;border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility .25s}
+ .sticky.show{transform:none;visibility:visible}
+ .sticky .button{width:100%;min-height:52px}
+ footer{padding-bottom:90px}
+}
+@media(prefers-reduced-motion:reduce){.sticky{transition:none}}
+</style>
+</head>
+<body data-page="youtube" id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol><symbol id="i-out" viewBox="0 0 24 24"><path d="M6 18 18 6H7m11 0v11"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M6.5 4a1 1 0 0 1 1.52-.86l13 8a1 1 0 0 1 0 1.72l-13 8A1 1 0 0 1 6.5 20Z" stroke="none" fill="currentColor"/></symbol><symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M4 15v5h5m6 0h5v-5"/></symbol><symbol id="i-pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H3v13h2"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.5 5L20 6.5"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol><symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 10v4m4-9v14m4-10v6m4-12v18m4-14v10m4-7v4"/></symbol><symbol id="i-computer" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M12 17v3m-5 0h10"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15.5" r="5.5"/><path d="M12 12 21 3m-5 5 3 3m0-6 3 3"/></symbol><symbol id="i-windows" viewBox="0 0 24 24"><path d="M2 3h9v8H2zm11 0h9v8h-9zM2 13h9v8H2zm11 0h9v8h-9z" fill="currentColor" stroke="none"/></symbol><symbol id="i-apple" viewBox="0 0 24 24"><path d="M17.4 12.6c0-2.2 1.8-3.4 2.1-3.6-1.2-1.8-3.1-2.1-3.8-2.1-1.6-.2-3.1 1-3.9 1s-2.1-.9-3.4-.9C6.7 7 5 8 4.1 9.5c-1.9 3.2-.5 8 1.3 10.5.8 1.2 1.8 2.6 3.2 2.5 1.2 0 1.7-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5.9-1.4 1.3-2.7 1.4-2.8-.1 0-2.4-1.1-2.4-4.6ZM15.8 4.8c.7-.9 1.2-2.1 1.1-3.3-1.1 0-2.4.7-3.2 1.6-.7.8-1.3 2-1.1 3.2 1.1.1 2.4-.6 3.2-1.5Z" fill="currentColor" stroke="none"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></symbol><symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol><symbol id="i-frames" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M8 5v14M16 5v14M3 10h5m8 0h5M3 14h5m8 0h5"/></symbol><symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5"/></symbol><symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.4a9 9 0 0 1-12 8.5L3 21l1.3-5A9 9 0 1 1 21 11.4Z"/><path d="M8 10h8m-8 4h4"/></symbol></svg>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap row head"><a class="brand" href="./" aria-label="BellaDit home"><img src="mark.svg" width="35" height="35" alt="">BellaDit</a><div class="end"><a class="button light mini" href="./#pricing" data-trial data-trial-link>Try free <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button light mini" href="./#pricing" data-no-trial>Get BellaDit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></div></header>
+<main id="main">
+<section class="opening" aria-labelledby="headline">
+ <div class="wrap hero">
+  <div class="lead">
+   <span class="for"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>For YouTube creators</span>
+   <h1 id="headline">You filmed the whole trip. <em>Make the YouTube video.</em></h1>
+   <p>Give Claude the folder. BellaDit goes through your clips, picks the best moments and builds a full video with chapters and captions. You approve the cut.</p>
+   <div class="actions" id="first-cta"><a class="button primary" href="./#pricing" data-trial data-trial-link>Make 3 videos free <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button primary" href="./#pricing" data-no-trial>Get BellaDit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+   <p class="try" data-trial>No card needed. Each free video has a small BellaDit mark.</p>
+   <p class="on-phone" data-trial>On your phone? Sign up here, then open the email on your computer.</p>
+   <p class="needs"><svg class="icon" aria-hidden="true"><use href="#i-computer"/></svg><span>You need a Mac or Windows PC, Claude Desktop and a Claude plan.</span></p>
+  </div>
+  <div class="desk">
+   <div class="monitor" role="group" aria-label="Silent preview of NYC Day 2, an 11 minute 44 second video">
+    <div class="monitor-head"><span><img src="mark.svg" alt="" width="19" height="19">NYC Day 2</span><span class="demo-label" style="margin-right:var(--pad)">Silent preview</span></div>
+    <div class="film"><video id="film" muted loop playsinline preload="none" poster="media/youtube/nyc-day-2.jpg" src="media/youtube/nyc-day-2.mp4" aria-label="Scenes from NYC Day 2"></video></div>
+    <div class="length"><b>11<i>:</i>44</b><span>full video</span><button type="button" id="play" aria-label="Play preview"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg></button></div>
+    <div class="bar" aria-hidden="true"><i style="flex:25"></i><i style="flex:97"></i><i style="flex:85"></i><i style="flex:79"></i><i style="flex:40"></i><i style="flex:73"></i><i style="flex:50"></i><i style="flex:37"></i><i style="flex:40"></i><i style="flex:81"></i><i style="flex:67"></i><i style="flex:30"></i><u id="head"></u></div>
+    <div class="chapters" role="group" aria-label="Jump to a chapter"><button type="button" data-at="0" aria-pressed="false"><b>0:25</b>Hoboken</button><button type="button" data-at="6" aria-pressed="true"><b>5:26</b>Hudson ferry</button><button type="button" data-at="12" aria-pressed="false"><b>7:29</b>The Oculus</button><button type="button" data-at="18" aria-pressed="false"><b>8:06</b>Wall Street</button><button type="button" data-at="24" aria-pressed="false"><b>10:07</b>Times Square</button></div>
+   </div>
+   <p class="proof">39 clips became one 11:44 video, edited in BellaDit. <a id="full" target="_blank" rel="noopener" hidden>Watch it on YouTube</a></p>
+  </div>
+ </div>
+</section>
+<section class="pale"><div class="wrap section">
+ <span class="eyebrow">How it works</span><h2>You ask. <em>Claude edits.</em></h2>
+ <div class="how">
+  <div><h3>1. Give it the folder</h3><p>Paste this into Claude Desktop.</p><div class="ask"><p id="prompt">Use BellaDit to make a YouTube video from my trip folder. Ask me which folder to use. Find an opening, a turning point and an ending, and skip repeated shots. Show me the plan first. Wait for my approval before exporting with chapters and captions.</p><button type="button" id="copy"><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span aria-live="polite">Copy prompt</span></button></div></div>
+  <div><h3>2. Approve the plan</h3><p>See the opening, the turning point and the ending before anything is exported. Ask for changes in plain words.</p></div>
+  <div><h3>3. Export and upload</h3><p>You get the finished video with chapters, captions and a thumbnail. Narrate it yourself or keep the original sound.</p></div>
+ </div>
+</div></section>
+<section class="wrap section too">
+ <div><span class="eyebrow">Same folder</span><h2>Reels <em>too.</em></h2><p>These three were cut from the same trip folder as the video above.</p></div>
+ <div class="phones"><figure><div class="phone"><video muted loop playsinline preload="none" poster="media/tiny.jpg" src="media/tiny.mp4" aria-label="Silent Reel of Boston at golden hour"></video></div><figcaption>Boston</figcaption></figure><figure><div class="phone"><video muted loop playsinline preload="none" poster="media/hyperlapse.jpg" src="media/hyperlapse.mp4" aria-label="Silent speed ramp Reel through Hudson Yards"></video></div><figcaption>New York</figcaption></figure><figure><div class="phone"><video muted loop playsinline preload="none" poster="media/chicago.jpg" src="media/chicago.mp4" aria-label="Silent Reel of Chicago with a handwritten title"></video></div><figcaption>Chicago</figcaption></figure></div>
+</section>
+<section class="check"><div class="wrap section split">
+ <div><span class="eyebrow">Before you start</span><h2>What you <em>need.</em></h2>
+  <div class="send">On your phone now? Send this page to your computer.<div><a id="wa" data-send="whatsapp" target="_blank" rel="noopener">WhatsApp</a><a id="mail" data-send="email">Email</a><button type="button" id="link" data-send="copy"><span aria-live="polite">Copy link</span></button></div></div>
+ </div>
+ <div class="list">
+  <div><svg class="icon" aria-hidden="true"><use href="#i-computer"/></svg><div><h3>A Mac or Windows PC</h3><p>macOS 13 or later, or 64-bit Windows 10 or 11. Allow about 2 GB for setup, plus space for your videos.</p></div></div>
+  <div><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg><div><h3>Claude Desktop and a Claude plan</h3><p>BellaDit works inside <a href="https://claude.ai/download" target="_blank" rel="noopener">Claude Desktop</a>. Your Claude plan is separate, and its usage limits apply.</p></div></div>
+  <div><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><div><h3>Your clips in one folder</h3><p>On the computer or on a connected drive.</p></div></div>
+ </div>
+</div></section>
+<section class="wrap section split" style="padding-top:0">
+ <div><h2>Questions<span>.</span></h2><p>Stuck on setup? <a href="mailto:support@belladit.com?subject=BellaDit%20setup%20help">Get free help by email</a>.</p></div>
+ <div class="answers"><details><summary>How long can my video be?</summary><p>The one on this page runs 11:44. The free trial counts finished videos, not minutes. Longer videos take more time to prepare and use more of your Claude plan.</p></details><details><summary>Do I need editing experience?</summary><p>No. Say what you want in plain words. You can ask for a shorter opening, different captions or another shot, then check the changes before you export.</p></details><details><summary>Are my videos uploaded?</summary><p>No. Your video files stay on your computer, and BellaDit edits them there. Claude can receive selected preview frames, transcript text, file paths and edit settings while you work. See the <a href="privacy.html">privacy page</a>.</p></details><details><summary>Can I narrate it myself?</summary><p>Yes. Record one line at a time in BellaDit Studio, or import a recording. You can also keep the original sound or use music only. BellaDit doesn’t generate voices.</p></details><details><summary>What happens after three videos?</summary><p>Buy BellaDit once for <span data-price>$29</span><span data-gst></span>. There’s no monthly BellaDit fee, and you have 14 days to ask for your money back. Your projects stay, and you can export them again without the mark.</p></details></div>
+</section>
+<section class="wrap"><div class="final" id="last-cta"><h2>Your first 3 videos are free.</h2><p data-trial>No card needed. Then buy once for <span data-price>$29</span><span data-gst></span>, only if you like it.</p><a class="button" href="./#pricing" data-trial data-trial-link>Make 3 videos free <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button" href="./#pricing" data-no-trial>Get BellaDit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></section>
+</main>
+<div class="sticky" id="sticky"><a class="button primary" href="./#pricing" data-trial data-trial-link>Make 3 videos free <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a><a class="button primary" href="./#pricing" data-no-trial>Get BellaDit <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
+<footer class="wrap"><div class="row"><a class="brand" href="./" aria-label="BellaDit home"><img src="mark.svg" width="35" height="35" alt="">BellaDit</a><nav aria-label="Footer"><a href="./">Home</a><a href="./#install">Install</a><a href="mailto:support@belladit.com?subject=BellaDit%20setup%20help">Free setup help</a><a href="terms.html">Terms</a><a href="privacy.html">Privacy</a></nav></div><div class="row legal"><span>© 2026 Belenoor Lifestyle Pvt Ltd</span><span>BellaDit is independent of Anthropic, Instagram and YouTube.</span></div></footer>
+<script>
+'use strict';
+(() => {
+  // Paste the YouTube address of NYC Day 2 here once it is public. While it is empty, the link stays hidden.
+  const FULL_VIDEO = '';
+  const $ = id => document.getElementById(id), all = s => Array.from(document.querySelectorAll(s));
+  window.belladitTrack?.('ViewContent');
+  if (window.belladitTrial) all('[data-trial-link]').forEach(a => a.href = window.belladitTrial);
+  const price = window.belladitPrice?.();
+  if (price) {
+    all('[data-price]').forEach(el => el.textContent = price.currency === 'INR' ? '₹' + price.value.toLocaleString('en-IN') : '$' + price.value);
+    if (price.gst) all('[data-gst]').forEach(el => el.textContent = ' + ' + price.gst + '% GST');
+  }
+  if (FULL_VIDEO) { $('full').href = FULL_VIDEO; $('full').hidden = false; }
+
+  // The preview holds six seconds from each of five chapters. The bar shows where they sit in the full video.
+  const film = $('film'), scenes = [25.7, 366.2, 449.4, 486.4, 607.9], starts = [0, 25, 122, 207, 286, 326, 399, 449, 486, 526, 607, 674, 704], TOTAL = 704.5;
+  const tabs = all('.chapters button'), parts = all('.bar i'), icon = n => '<svg class="icon" aria-hidden="true"><use href="#i-' + n + '"/></svg>';
+  let started = false, wanted = 6, paused = false;
+  function show(t) {
+    const i = Math.min(4, Math.floor(t / 6)), at = scenes[i] + t % 6;
+    tabs.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+    parts.forEach((p, n) => p.classList.toggle('on', at >= starts[n] && at < starts[n + 1]));
+    $('head').style.left = 100 * at / TOTAL + '%';
+  }
+  show(wanted);
+  async function play(at) {
+    if (!started) { started = true; film.preload = 'auto'; if (film.readyState < 1) { film.load(); await new Promise(r => film.addEventListener('loadedmetadata', r, {once:true})); } at ??= wanted; }
+    if (at !== undefined) film.currentTime = at + .02;
+    film.play().catch(() => {});
+  }
+  film.addEventListener('timeupdate', () => show(film.currentTime));
+  for (const e of ['play', 'pause']) film.addEventListener(e, () => {
+    $('play').innerHTML = icon(film.paused ? 'play' : 'pause'); $('play').setAttribute('aria-label', film.paused ? 'Play preview' : 'Pause preview');
+  });
+  $('play').addEventListener('click', () => { paused = !film.paused; paused ? film.pause() : play(); });
+  tabs.forEach(b => b.addEventListener('click', () => { paused = false; wanted = +b.dataset.at; show(wanted); play(wanted); }));
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+  if (!calm) {
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !paused) play(); else if (!e.isIntersecting) film.pause(); }, {threshold:.35}).observe(film);
+    const reels = new IntersectionObserver(list => list.forEach(e => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause()), {threshold:.3});
+    all('.phones video').forEach(v => reels.observe(v));
+  }
+
+  // On phones, keep the button in reach while neither of the two big ones is on screen.
+  const seen = new Set();
+  const bar = new IntersectionObserver(list => { list.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); $('sticky').classList.toggle('show', !seen.size); });
+  bar.observe($('first-cta')); bar.observe($('last-cta'));
+
+  const page = 'https://belladit.com/youtube', message = encodeURIComponent('Open this on your computer: ' + page);
+  $('wa').href = 'https://wa.me/?text=' + message; $('mail').href = 'mailto:?subject=BellaDit%20for%20YouTube%20videos&body=' + message;
+  async function copy(button, value) {
+    const label = button.querySelector('span'), before = label.dataset.label ??= label.textContent;
+    try { await navigator.clipboard.writeText(value); label.textContent = 'Copied'; setTimeout(() => label.textContent = before, 2000); }
+    catch { window.prompt('Copy the text below', value); }
+  }
+  $('copy').addEventListener('click', e => copy(e.currentTarget, $('prompt').textContent));
+  $('link').addEventListener('click', e => copy(e.currentTarget, page));
+  all('[data-send]').forEach(b => b.addEventListener('click', () => window.fbq?.('trackCustom', 'SendToComputer', {method:b.dataset.send})));
+})();
+</script>
+</body></html>
